@@ -35,6 +35,7 @@
   [data-talk]::before{content:'';position:absolute;inset:0;background:#2b29ff;border-radius:100px;transform:translateY(101%);z-index:-1;transition:transform .5s cubic-bezier(.76,0,.24,1);}
   [data-talk]:hover{color:#ece7df !important;border-color:#2b29ff !important;}
   [data-talk]:hover::before{transform:translateY(0);}
+  @media (max-width:700px){ [data-figlabel]{display:none !important;} }
 </style>
 </helmet>
 
@@ -91,8 +92,9 @@
 
 <section style="position:relative;z-index:10;padding:0 clamp(20px,4vw,56px) clamp(32px,5vh,64px);">
   <figure data-reveal="" style="margin:clamp(40px,6vh,72px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
-    <div style="position:relative;aspect-ratio:1440/750;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
-      <img fetchpriority="high" decoding="async" width="1440" height="750" src="assets/rendezvous-hero-1440.webp" srcset="assets/rendezvous-hero-1440.webp 1440w, assets/rendezvous-hero-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Rendez Vous home page, first screen" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    <div style="position:relative;aspect-ratio:1440/694;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
+      
+      <img fetchpriority="high" decoding="async" width="1440" height="694" src="assets/rendezvous-hero-1440.webp" srcset="assets/rendezvous-hero-1440.webp 1440w, assets/rendezvous-hero-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Rendez Vous home page, first screen" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
     <figcaption style="margin:22px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;"><strong style="color:#17150f;font-weight:600;">What I did.</strong> Designed the online store in Figma: 14 pages, each in desktop (1920 px) and mobile (390 px), plus the shared components.</figcaption>
   </figure>
@@ -105,21 +107,21 @@
   </div>
   <figure data-reveal="" style="margin:clamp(56px,9vh,110px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/345;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
-      <span style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — delivery block</span>
+      <span data-figlabel="" style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — delivery block</span>
       <img loading="lazy" decoding="async" width="1440" height="345" src="assets/rendezvous-delivery-1440.webp" srcset="assets/rendezvous-delivery-1440.webp 1440w, assets/rendezvous-delivery-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Free Delivery block on the home page" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
     <figcaption style="margin:22px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;">Free Delivery block: the Privilege Club offer on the left, delivery terms as cards on the right.</figcaption>
   </figure>
   <figure data-reveal="" style="margin:clamp(56px,9vh,110px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/925;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
-      <span style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — categories</span>
+      <span data-figlabel="" style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — categories</span>
       <img loading="lazy" decoding="async" width="1440" height="925" src="assets/rendezvous-categories-1440.webp" srcset="assets/rendezvous-categories-1440.webp 1440w, assets/rendezvous-categories-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Category tiles on the home page" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
     <figcaption style="margin:22px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;">Category tiles under the page headline.</figcaption>
   </figure>
   <figure data-reveal="" style="margin:clamp(56px,9vh,110px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/1010;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
-      <span style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — collection</span>
+      <span data-figlabel="" style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — collection</span>
       <img loading="lazy" decoding="async" width="1440" height="1010" src="assets/rendezvous-collection-1440.webp" srcset="assets/rendezvous-collection-1440.webp 1440w, assets/rendezvous-collection-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Home collection block with a product row" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
     <figcaption style="margin:22px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;">Campaign block with a headline, a Shop now button and a product row.</figcaption>
@@ -133,14 +135,14 @@
   </div>
   <figure data-reveal="" style="margin:clamp(56px,9vh,110px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/1300;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
-      <span style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — catalog</span>
+      <span data-figlabel="" style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — catalog</span>
       <img loading="lazy" decoding="async" width="1440" height="1300" src="assets/rendezvous-catalog-1440.webp" srcset="assets/rendezvous-catalog-1440.webp 1440w, assets/rendezvous-catalog-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Catalog page with a four-column product grid" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
     <figcaption style="margin:22px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;">Catalog: four columns, price and Add to cart on every card, Sort by and Filter on the right.</figcaption>
   </figure>
   <figure data-reveal="" style="margin:clamp(56px,9vh,110px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/750;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
-      <span style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — product page</span>
+      <span data-figlabel="" style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — product page</span>
       <img loading="lazy" decoding="async" width="1440" height="750" src="assets/rendezvous-product-1440.webp" srcset="assets/rendezvous-product-1440.webp 1440w, assets/rendezvous-product-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Product page with gallery, size and colour selection" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
     <figcaption style="margin:22px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;">Product page: gallery on the left, size, colour, quantity and the two buy buttons on the right.</figcaption>
@@ -154,7 +156,7 @@
   </div>
   <figure data-reveal="" style="margin:clamp(56px,9vh,110px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/1266;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
-      <span style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — cart</span>
+      <span data-figlabel="" style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — cart</span>
       <img loading="lazy" decoding="async" width="1440" height="1266" src="assets/rendezvous-cart-1440.webp" srcset="assets/rendezvous-cart-1440.webp 1440w, assets/rendezvous-cart-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Cart page with discount code, total and item list" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
     <figcaption style="margin:22px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;">Cart: discount code and total at the top, items below.</figcaption>
@@ -168,7 +170,7 @@
   </div>
   <figure data-reveal="" style="margin:clamp(56px,9vh,110px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/780;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
-      <span style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — store locator</span>
+      <span data-figlabel="" style="position:absolute;left:18px;top:15px;z-index:1;font-family:'Hanken Grotesk',monospace;font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,21,15,.45);">rendez vous — store locator</span>
       <img loading="lazy" decoding="async" width="1440" height="780" src="assets/rendezvous-locator-1440.webp" srcset="assets/rendezvous-locator-1440.webp 1440w, assets/rendezvous-locator-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Store page for Limassol with hours and map" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
     <figcaption style="margin:22px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;">Store page: hours for the week, today highlighted, and a map under the details.</figcaption>
