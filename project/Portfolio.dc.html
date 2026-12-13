@@ -112,13 +112,15 @@
 
 <section id="work" style="position:relative;z-index:10;padding:clamp(80px,12vh,160px) clamp(20px,4vw,56px);">
   <style>
-    #work .wk-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(16px,2vw,32px);row-gap:clamp(36px,5vw,72px);}
+    #work .wk-grid{display:grid;grid-template-columns:repeat(24,1fr);column-gap:clamp(16px,2vw,32px);row-gap:clamp(36px,5vw,72px);}
     #work .wk-card{display:block;color:#17150f;text-decoration:none;opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);}
-    #work .wk-f:nth-child(4n+1),#work .wk-f:nth-child(4n+4){grid-column:span 7;}
-    #work .wk-f:nth-child(4n+2),#work .wk-f:nth-child(4n+3){grid-column:span 5;}
-    #work .wk-f.wk-wide:nth-child(n){grid-column:span 6;}
-    #work .wk-f.wk-wide .wk-img{height:auto;aspect-ratio:16/9;}
-    #work .wk-s{grid-column:span 3;}
+    #work .wk-f:nth-child(4n+1),#work .wk-f:nth-child(4n+4){grid-column:span 14;}
+    #work .wk-f:nth-child(4n+2),#work .wk-f:nth-child(4n+3){grid-column:span 10;}
+    #work .wk-f.wk-wide:nth-child(1){grid-column:span 11;}
+    #work .wk-f.wk-wide:nth-child(2){grid-column:span 13;}
+    #work .wk-f.wk-wide .wk-img{height:auto;}
+    #work .wk-f.wk-wide img{height:auto;object-fit:fill;}
+    #work .wk-s{grid-column:span 6;}
     #work .wk-img{display:block;overflow:hidden;border-radius:12px;background:#dcd6cb;outline:1px solid rgba(23,21,15,.08);outline-offset:-1px;}
     #work .wk-f .wk-img{height:clamp(240px,31vw,470px);}
     #work .wk-s .wk-img{aspect-ratio:4/3;}
@@ -129,15 +131,15 @@
     #work .wk-cat{grid-column:1;font-family:'Hanken Grotesk';font-size:14px;color:rgba(23,21,15,.6);}
     #work .wk-yr{grid-column:2;grid-row:1;font-family:'Hanken Grotesk';font-size:14px;color:rgba(23,21,15,.6);}
     #work .wk-card:hover .wk-img img,#work .wk-card:focus-visible .wk-img img{transform:scale(1.04);}
+    #work .wk-wide:hover .wk-img img,#work .wk-wide:focus-visible .wk-img img{transform:none;}
     #work .wk-card:hover .wk-name,#work .wk-card:focus-visible .wk-name{color:#2b29ff;}
     #work .wk-card:focus-visible{outline:2px solid #2b29ff;outline-offset:6px;border-radius:12px;}
     #work .wk-all{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(40px,6vh,72px);font-family:'Hanken Grotesk';font-weight:600;font-size:16px;color:#2b29ff;text-decoration:none;}
     @media (max-width:900px){
-      #work .wk-f:nth-child(n){grid-column:span 12;}
-      #work .wk-f.wk-wide:nth-child(n){grid-column:span 12;}
+      #work .wk-f:nth-child(n){grid-column:span 24;}
+      #work .wk-f.wk-wide:nth-child(n){grid-column:span 24;}
       #work .wk-f .wk-img{height:auto;aspect-ratio:16/10;}
-      #work .wk-f.wk-wide .wk-img{aspect-ratio:16/9;}
-      #work .wk-s{grid-column:span 6;}
+      #work .wk-s{grid-column:span 12;}
       #work .wk-s .wk-meta{grid-template-columns:1fr;}
       #work .wk-s .wk-yr{grid-column:1;grid-row:auto;}
     }
@@ -149,11 +151,11 @@
   </div>
   <div class="wk-grid">
     <a class="wk-card wk-f wk-wide" data-cursor data-reveal href="LAVE.dc.html" style="transition-delay:0.00s;">
-      <span class="wk-img"><img src="covers/lave.jpg" alt="LAVÉ — cover" width="1600" height="900" decoding="async"></span>
+      <span class="wk-img" style="aspect-ratio:1600/900"><img src="covers/lave.jpg" alt="LAVÉ — cover" width="1600" height="900" decoding="async"></span>
       <span class="wk-meta"><span class="wk-name">LAVÉ</span><span class="wk-cat">Web · Shopify studio</span><span class="wk-yr">2026</span></span>
     </a>
     <a class="wk-card wk-f wk-wide" data-cursor data-reveal href="Rendez Vous.dc.html" style="transition-delay:0.06s;">
-      <span class="wk-img"><img src="covers/rendez-vous.jpg" alt="Rendez Vous — cover" width="1600" height="900" decoding="async"></span>
+      <span class="wk-img" style="aspect-ratio:2000/964"><img src="covers/rendez-vous.jpg" alt="Rendez Vous — cover" width="2000" height="964" decoding="async"></span>
       <span class="wk-meta"><span class="wk-name">Rendez Vous</span><span class="wk-cat">Web · Fashion e-commerce</span><span class="wk-yr">2026</span></span>
     </a>
     <a class="wk-card wk-f" data-cursor data-reveal href="Red Barn.dc.html" style="transition-delay:0.12s;">
