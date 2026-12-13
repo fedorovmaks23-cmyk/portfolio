@@ -886,7 +886,7 @@
           const cycle = [
             ...chain.slice(chain.indexOf(this.__name)),
             this.__name
-          ].join(" \u2192 ");
+          ].join(" > ");
           return h(
             "div",
             { ...hostBase, className: cls + " sc-has-error" },
