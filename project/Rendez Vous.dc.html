@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rendez Vous — Case Study — Maxim Fedorov</title>
+  <meta name="description" content="Rendez Vous, an online fashion store from Limassol. UX/UI case study by Maxim Fedorov.">
+  <meta name="theme-color" content="#ece7df">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;}
+  body{background:#ece7df;color:#17150f;overflow-x:hidden;cursor:none;font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased;}
+  a{cursor:none;}
+  img,video{display:block;max-width:100%;}
+  ::selection{background:#2b29ff;color:#ece7df;}
+  @media (pointer:coarse){body{cursor:auto;}}
+  [data-burger]{display:none;width:46px;height:40px;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:none;border:none;padding:0;cursor:none;}
+  [data-burger] span{display:block;width:26px;height:2px;background:#17150f;border-radius:2px;}
+  [data-mobilemenu]{position:fixed;inset:0;z-index:60;background:#ece7df;transform:translateY(-100%);transition:transform .6s cubic-bezier(.76,0,.24,1);display:flex;flex-direction:column;}
+  [data-mobilemenu].open{transform:translateY(0);}
+  [data-menuclose]{width:46px;height:46px;position:relative;background:none;border:none;padding:0;cursor:none;}
+  [data-menuclose]::before,[data-menuclose]::after{content:'';position:absolute;left:11px;top:22px;width:24px;height:2px;background:#17150f;border-radius:2px;}
+  [data-menuclose]::before{transform:rotate(45deg);}
+  [data-menuclose]::after{transform:rotate(-45deg);}
+  @media (max-width:860px){ [data-navlinks]{display:none !important;} [data-burger]{display:flex !important;} }
+  @media (min-width:861px){ [data-mobilemenu]{display:none !important;} }
+  [data-talk]::before{content:'';position:absolute;inset:0;background:#2b29ff;border-radius:100px;transform:translateY(101%);z-index:-1;transition:transform .5s cubic-bezier(.76,0,.24,1);}
+  [data-talk]:hover{color:#ece7df !important;border-color:#2b29ff !important;}
+  [data-talk]:hover::before{transform:translateY(0);}
+  @media (max-width:700px){ [data-figlabel]{display:none !important;} }
+</style>
+</helmet>
+
+<div ref="{{ dotRef }}" style="position:fixed;top:0;left:0;width:9px;height:9px;background:#2b29ff;border:1.5px solid transparent;box-sizing:border-box;border-radius:50%;z-index:9998;pointer-events:none;will-change:transform;transition:width .32s cubic-bezier(.16,1,.3,1),height .32s cubic-bezier(.16,1,.3,1),background-color .32s ease,border-color .32s ease;"></div>
+
+<nav style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,56px);background:rgba(236,231,223,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(23,21,15,.08);">
+  <a href="Portfolio.dc.html" data-cursor="" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:23px;letter-spacing:-.03em;color:#17150f;text-decoration:none;">MAXIM FEDOROV<span style="color:#2b29ff;">.</span></a>
+  <div data-navlinks="" style="display:flex;align-items:center;gap:clamp(18px,3vw,40px);">
+    <a href="Projects.dc.html" data-cursor="" style="font-family:'Hanken Grotesk';font-weight:500;font-size:14px;color:#17150f;text-decoration:none;">Projects</a>
+    <a href="Connect.dc.html" data-cursor="" data-talk="" style="position:relative;overflow:hidden;isolation:isolate;font-family:'Hanken Grotesk';font-weight:600;font-size:14px;color:#17150f;text-decoration:none;border:1px solid rgba(23,21,15,.32);padding:9px 18px;border-radius:100px;transition:color .45s cubic-bezier(.76,0,.24,1),border-color .45s cubic-bezier(.76,0,.24,1);">Let’s talk</a>
+  </div>
+  <button ref="{{ burgerRef }}" data-burger="" data-cursor="" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div ref="{{ mobileMenuRef }}" data-mobilemenu="">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,56px);border-bottom:1px solid rgba(23,21,15,.08);">
+    <a href="Portfolio.dc.html" data-cursor="" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:23px;letter-spacing:-.03em;color:#17150f;text-decoration:none;">MAXIM FEDOROV<span style="color:#2b29ff;">.</span></a>
+    <button ref="{{ menuCloseRef }}" data-menuclose="" data-cursor="" aria-label="Close menu"></button>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,1.5vh,14px);padding:0 clamp(20px,7vw,56px);">
+    <a href="Projects.dc.html" data-cursor="" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(40px,12vw,72px);letter-spacing:-.03em;color:#17150f;text-decoration:none;line-height:1.05;">Projects</a>
+    <a href="Connect.dc.html" data-cursor="" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(40px,12vw,72px);letter-spacing:-.03em;color:#2b29ff;text-decoration:none;line-height:1.05;">Let’s talk</a>
+  </div>
+  <div style="padding:clamp(20px,4vw,40px) clamp(20px,7vw,56px);border-top:1px solid rgba(23,21,15,.08);display:flex;gap:22px;flex-wrap:wrap;">
+    <a href="https://t.me/" data-cursor="" style="font-family:'Hanken Grotesk';font-size:14px;color:rgba(23,21,15,.6);text-decoration:none;">Telegram</a>
+    <a href="#" data-cursor="" style="font-family:'Hanken Grotesk';font-size:14px;color:rgba(23,21,15,.6);text-decoration:none;">LinkedIn</a>
+    <a href="#" data-cursor="" style="font-family:'Hanken Grotesk';font-size:14px;color:rgba(23,21,15,.6);text-decoration:none;">Behance</a>
+  </div>
+</div>
+
+
+<header style="position:relative;z-index:10;padding:clamp(96px,13vh,140px) clamp(20px,4vw,56px) 0;">
+  <a href="Projects.dc.html" data-cursor="" data-reveal="" style="display:inline-flex;align-items:center;gap:8px;transform:translateY(20px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);font-family:'Hanken Grotesk';font-weight:500;font-size:13px;letter-spacing:.04em;color:rgba(23,21,15,.55);text-decoration:none;"><span style="font-size:1.1em;">←</span> Back to projects</a>
+  <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,5vw,80px);align-items:end;margin-top:clamp(18px,3vh,28px);transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1) .05s,transform 1s cubic-bezier(.16,1,.3,1) .05s;">
+    <div>
+      <span style="font-family:'Hanken Grotesk';font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#2b29ff;">Web · Fashion e-commerce</span>
+      <h1 style="margin:12px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(56px,10vw,150px);line-height:.86;letter-spacing:-.04em;">Rendez Vous</h1>
+      <p style="margin:clamp(16px,2.4vh,24px) 0 0;max-width:30ch;font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(19px,2vw,28px);line-height:1.2;letter-spacing:-.02em;color:rgba(23,21,15,.78);text-wrap:balance;">A fashion store from Limassol, online: browse by category, add to cart in one tap.</p>
+    </div>
+    <div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px clamp(16px,2.4vw,32px);">
+        <div style="padding-top:14px;border-top:1px solid rgba(23,21,15,.16);"><div style="font-family:'Hanken Grotesk';font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,21,15,.45);margin-bottom:6px;">Role</div><div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;">UX/UI Designer</div></div>
+        <div style="padding-top:14px;border-top:1px solid rgba(23,21,15,.16);"><div style="font-family:'Hanken Grotesk';font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,21,15,.45);margin-bottom:6px;">Timeline</div><div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;">August – October 2026</div></div>
+        <div style="padding-top:14px;border-top:1px solid rgba(23,21,15,.16);"><div style="font-family:'Hanken Grotesk';font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,21,15,.45);margin-bottom:6px;">Team</div><div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;">Developer, project manager, designer (me)</div></div>
+        <div style="padding-top:14px;border-top:1px solid rgba(23,21,15,.16);"><div style="font-family:'Hanken Grotesk';font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,21,15,.45);margin-bottom:6px;">Live site</div><div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;"><a href="https://rdv.boutique/" target="_blank" rel="noopener" data-cursor="" style="color:#2b29ff;text-decoration:none;border-bottom:1px solid rgba(43,41,255,.4);">rdv.boutique ↗</a></div></div>
+      </div>
+      <div style="margin-top:22px;padding-top:14px;border-top:1px solid rgba(23,21,15,.16);">
+        <div style="font-family:'Hanken Grotesk';font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,21,15,.45);margin-bottom:6px;">About the store</div>
+        <p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(15px,1.25vw,17px);line-height:1.5;color:rgba(23,21,15,.78);max-width:52ch;">Rendez-Vous is a premium fashion store in Limassol, Cyprus, with shoes, clothing, bags and accessories for men and women. The site had to work for browsing by category, for home delivery with fitting, and for visiting the boutique.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section style="position:relative;z-index:10;padding:0 clamp(20px,4vw,56px) clamp(48px,7.5vh,96px);">
+  <figure data-reveal="" style="margin:clamp(60px,9vh,108px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div style="position:relative;aspect-ratio:1440/694;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
+      
+      <img fetchpriority="high" decoding="async" width="1440" height="694" src="assets/rendezvous-hero-1440.webp" srcset="assets/rendezvous-hero-1440.webp 1440w, assets/rendezvous-hero-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Rendez Vous home page, first screen" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    </div>
+    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;"><strong style="color:#17150f;font-weight:600;">What I did.</strong> Designed the online store in Figma: 14 pages, each in desktop (1920 px) and mobile (390 px), plus the shared components.</figcaption>
+  </figure>
+</section>
+
+<section style="position:relative;z-index:10;padding:clamp(100px,16vh,200px) clamp(20px,4vw,56px) clamp(84px,13vh,165px);">
+  <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(15px,1.5vw,18px);color:#2b29ff;">01</span><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">Categories come before the product grid</h2></div>
+    <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">The first screen is a campaign image with one featured product in the corner. Right under it, four large tiles (Home, Travel, Gift ideas, Collections) lead into the catalog.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:16px;">Each campaign block after that has a short headline with one italic phrase, a Shop now button, and a row of products that continues past the screen edge.</p></div>
+  </div>
+  <figure data-reveal="" style="margin:clamp(84px,13vh,165px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div style="position:relative;aspect-ratio:1440/925;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
+      
+      <img loading="lazy" decoding="async" width="1440" height="925" src="assets/rendezvous-categories-1440.webp" srcset="assets/rendezvous-categories-1440.webp 1440w, assets/rendezvous-categories-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Category tiles on the home page" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    </div>
+    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;">Category tiles under the page headline.</figcaption>
+  </figure>
+  <figure data-reveal="" style="margin:clamp(84px,13vh,165px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div style="position:relative;aspect-ratio:1440/1010;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
+      
+      <img loading="lazy" decoding="async" width="1440" height="1010" src="assets/rendezvous-collection-1440.webp" srcset="assets/rendezvous-collection-1440.webp 1440w, assets/rendezvous-collection-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Home collection block with a product row" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    </div>
+    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;">Campaign block with a headline, a Shop now button and a product row.</figcaption>
+  </figure>
+</section>
+
+<section style="position:relative;z-index:10;padding:clamp(100px,16vh,200px) clamp(20px,4vw,56px) clamp(84px,13vh,165px);">
+  <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(15px,1.5vw,18px);color:#2b29ff;">02</span><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">Catalog and product page keep the actions in the same place</h2></div>
+    <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">The catalog is a four-column grid. Each card shows the name and price, and a + Add to cart button, so an item can be added without opening it. A red badge marks discounted items, and Sort by and Filter sit in the top right corner.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:16px;">On the product page the photos run down the left and the choices sit on the right: size, colour, quantity, Add to cart and Buy now. More information opens in accordions, and the heart saves the item to the wishlist.</p></div>
+  </div>
+  <figure data-reveal="" style="margin:clamp(84px,13vh,165px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div style="position:relative;aspect-ratio:1440/1300;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
+      
+      <img loading="lazy" decoding="async" width="1440" height="1300" src="assets/rendezvous-catalog-1440.webp" srcset="assets/rendezvous-catalog-1440.webp 1440w, assets/rendezvous-catalog-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Catalog page with a four-column product grid" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    </div>
+    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;">Catalog: four columns, price and Add to cart on every card, Sort by and Filter on the right.</figcaption>
+  </figure>
+  <figure data-reveal="" style="margin:clamp(84px,13vh,165px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div style="position:relative;aspect-ratio:1440/750;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
+      
+      <img loading="lazy" decoding="async" width="1440" height="750" src="assets/rendezvous-product-1440.webp" srcset="assets/rendezvous-product-1440.webp 1440w, assets/rendezvous-product-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Product page with gallery, size and colour selection" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    </div>
+    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;">Product page: gallery on the left, size, colour, quantity and the two buy buttons on the right.</figcaption>
+  </figure>
+</section>
+
+<section style="position:relative;z-index:10;padding:clamp(100px,16vh,200px) clamp(20px,4vw,56px) clamp(84px,13vh,165px);">
+  <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(15px,1.5vw,18px);color:#2b29ff;">03</span><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">The total and the checkout button sit at the top of the cart</h2></div>
+    <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">The discount code, the total and Continue to checkout are in a panel at the top right, above the list of items, so the next step is visible without scrolling.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:16px;">Each line shows colour, size, price, quantity and Remove. A note under the button says that taxes and shipping are calculated at checkout.</p></div>
+  </div>
+  <figure data-reveal="" style="margin:clamp(84px,13vh,165px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div style="position:relative;aspect-ratio:1440/1266;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
+      
+      <img loading="lazy" decoding="async" width="1440" height="1266" src="assets/rendezvous-cart-1440.webp" srcset="assets/rendezvous-cart-1440.webp 1440w, assets/rendezvous-cart-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Cart page with discount code, total and item list" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    </div>
+    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;">Cart: discount code and total at the top, items below.</figcaption>
+  </figure>
+</section>
+
+<section style="position:relative;z-index:10;padding:clamp(100px,16vh,200px) clamp(20px,4vw,56px) clamp(84px,13vh,165px);">
+  <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(15px,1.5vw,18px);color:#2b29ff;">04</span><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">A store page with the hours and the way there</h2></div>
+    <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">The Limassol page has a photo of the boutique, a short description, contact details, opening hours for each day with today highlighted, a Get direction button and a map below.</p></div>
+  </div>
+  <figure data-reveal="" style="margin:clamp(84px,13vh,165px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div style="position:relative;aspect-ratio:1440/780;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(23,21,15,.14);background-color:#efefef;">
+      
+      <img loading="lazy" decoding="async" width="1440" height="780" src="assets/rendezvous-locator-1440.webp" srcset="assets/rendezvous-locator-1440.webp 1440w, assets/rendezvous-locator-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Store page for Limassol with hours and map" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    </div>
+    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;">Store page: hours for the week, today highlighted, and a map under the details.</figcaption>
+  </figure>
+</section>
+
+<section style="position:relative;z-index:10;padding:clamp(100px,16vh,200px) clamp(20px,4vw,56px) clamp(84px,13vh,165px);">
+  <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div style="display:flex;gap:16px;align-items:baseline;"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(15px,1.5vw,18px);color:#2b29ff;">05</span><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">Every page has its own phone layout</h2></div>
+    <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">All 14 pages have a 390 px layout of their own. The menu becomes a burger, the catalog turns into two columns with a + button on every card, and Sort by and Filter share one line.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:16px;">On the product page the photo comes first and the details follow. In the cart, the price moves to the top right of each line.</p></div>
+  </div>
+  <figure data-reveal="" style="margin:clamp(96px,15vh,180px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(20px,3vw,44px);">
+    <div style="flex:1 1 190px;max-width:260px;display:flex;flex-direction:column;align-items:center;">
+      <div style="position:relative;width:100%;box-sizing:border-box;padding:8px;background:#17150f;border-radius:40px;box-shadow:0 24px 60px rgba(23,21,15,.22),inset 0 0 0 2px #3b382f;">
+        <span style="position:absolute;left:-3px;top:18%;width:3px;height:7%;background:#2a2822;border-radius:2px 0 0 2px;"></span>
+        <span style="position:absolute;right:-3px;top:24%;width:3px;height:12%;background:#2a2822;border-radius:0 2px 2px 0;"></span>
+        <div style="position:relative;aspect-ratio:390/844;border-radius:32px;overflow:hidden;background:#efefef;">
+          <img loading="lazy" decoding="async" src="assets/rendezvous-m1-780.png" srcset="assets/rendezvous-m1-390.png 390w, assets/rendezvous-m1-780.png 780w, assets/rendezvous-m1-1076.png 1076w" sizes="260px" alt="Rendez Vous mobile: Home" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <span style="position:absolute;top:7px;left:50%;transform:translateX(-50%);width:26%;height:12px;background:#0b0a07;border-radius:100px;"></span>
+        </div>
+      </div>
+      <div style="margin-top:16px;font-family:'Hanken Grotesk';font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,21,15,.5);">Home</div>
+    </div>
+    <div style="flex:1 1 190px;max-width:260px;display:flex;flex-direction:column;align-items:center;">
+      <div style="position:relative;width:100%;box-sizing:border-box;padding:8px;background:#17150f;border-radius:40px;box-shadow:0 24px 60px rgba(23,21,15,.22),inset 0 0 0 2px #3b382f;">
+        <span style="position:absolute;left:-3px;top:18%;width:3px;height:7%;background:#2a2822;border-radius:2px 0 0 2px;"></span>
+        <span style="position:absolute;right:-3px;top:24%;width:3px;height:12%;background:#2a2822;border-radius:0 2px 2px 0;"></span>
+        <div style="position:relative;aspect-ratio:390/844;border-radius:32px;overflow:hidden;background:#efefef;">
+          <img loading="lazy" decoding="async" src="assets/rendezvous-m2-780.png" srcset="assets/rendezvous-m2-390.png 390w, assets/rendezvous-m2-780.png 780w, assets/rendezvous-m2-1076.png 1076w" sizes="260px" alt="Rendez Vous mobile: Catalog" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <span style="position:absolute;top:7px;left:50%;transform:translateX(-50%);width:26%;height:12px;background:#0b0a07;border-radius:100px;"></span>
+        </div>
+      </div>
+      <div style="margin-top:16px;font-family:'Hanken Grotesk';font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,21,15,.5);">Catalog</div>
+    </div>
+    <div style="flex:1 1 190px;max-width:260px;display:flex;flex-direction:column;align-items:center;">
+      <div style="position:relative;width:100%;box-sizing:border-box;padding:8px;background:#17150f;border-radius:40px;box-shadow:0 24px 60px rgba(23,21,15,.22),inset 0 0 0 2px #3b382f;">
+        <span style="position:absolute;left:-3px;top:18%;width:3px;height:7%;background:#2a2822;border-radius:2px 0 0 2px;"></span>
+        <span style="position:absolute;right:-3px;top:24%;width:3px;height:12%;background:#2a2822;border-radius:0 2px 2px 0;"></span>
+        <div style="position:relative;aspect-ratio:390/844;border-radius:32px;overflow:hidden;background:#efefef;">
+          <img loading="lazy" decoding="async" src="assets/rendezvous-m3-780.png" srcset="assets/rendezvous-m3-390.png 390w, assets/rendezvous-m3-780.png 780w, assets/rendezvous-m3-1076.png 1076w" sizes="260px" alt="Rendez Vous mobile: Product page" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <span style="position:absolute;top:7px;left:50%;transform:translateX(-50%);width:26%;height:12px;background:#0b0a07;border-radius:100px;"></span>
+        </div>
+      </div>
+      <div style="margin-top:16px;font-family:'Hanken Grotesk';font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,21,15,.5);">Product</div>
+    </div>
+    <div style="flex:1 1 190px;max-width:260px;display:flex;flex-direction:column;align-items:center;">
+      <div style="position:relative;width:100%;box-sizing:border-box;padding:8px;background:#17150f;border-radius:40px;box-shadow:0 24px 60px rgba(23,21,15,.22),inset 0 0 0 2px #3b382f;">
+        <span style="position:absolute;left:-3px;top:18%;width:3px;height:7%;background:#2a2822;border-radius:2px 0 0 2px;"></span>
+        <span style="position:absolute;right:-3px;top:24%;width:3px;height:12%;background:#2a2822;border-radius:0 2px 2px 0;"></span>
+        <div style="position:relative;aspect-ratio:390/844;border-radius:32px;overflow:hidden;background:#efefef;">
+          <img loading="lazy" decoding="async" src="assets/rendezvous-m4-780.png" srcset="assets/rendezvous-m4-390.png 390w, assets/rendezvous-m4-780.png 780w, assets/rendezvous-m4-1076.png 1076w" sizes="260px" alt="Rendez Vous mobile: Cart" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <span style="position:absolute;top:7px;left:50%;transform:translateX(-50%);width:26%;height:12px;background:#0b0a07;border-radius:100px;"></span>
+        </div>
+      </div>
+      <div style="margin-top:16px;font-family:'Hanken Grotesk';font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,21,15,.5);">Cart</div>
+    </div>
+    </div>
+    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;">Mobile layouts at 390 px: the same flow as on desktop, built for one hand.</figcaption>
+  </figure>
+</section>
+
+<section style="position:relative;z-index:10;padding:clamp(64px,12vh,150px) clamp(20px,4vw,56px) clamp(40px,6vh,80px);text-align:center;">
+  <div data-reveal="" style="transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <p style="margin:0;font-family:'Hanken Grotesk';font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(23,21,15,.45);">Need a store like this?</p>
+    <h2 style="margin:18px 0 clamp(28px,5vh,48px);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(40px,8vw,120px);line-height:.9;letter-spacing:-.04em;">Let’s talk<span style="color:#2b29ff;">.</span></h2>
+    <a href="Connect.dc.html" data-cursor="" style="display:inline-flex;align-items:center;gap:14px;font-family:'Hanken Grotesk';font-weight:600;font-size:clamp(16px,2vw,22px);color:#ece7df;background:#2b29ff;padding:16px 30px;border-radius:100px;text-decoration:none;">Get in touch <span style="font-size:1.1em;">→</span></a>
+  </div>
+</section>
+
+<section style="position:relative;z-index:10;padding:clamp(40px,8vh,90px) clamp(20px,4vw,56px) clamp(40px,5vh,64px);border-top:1px solid rgba(23,21,15,.14);">
+  <a href="Projects.dc.html" data-cursor="" data-reveal="" style="display:flex;align-items:center;justify-content:space-between;gap:24px;text-decoration:none;color:#17150f;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+    <div>
+      <span style="font-family:'Hanken Grotesk';font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(23,21,15,.45);">Next</span>
+      <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,6vw,84px);letter-spacing:-.03em;line-height:1;">All projects</div>
+    </div>
+    <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,6vw,84px);color:#2b29ff;">→</span>
+  </a>
+  <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-top:clamp(48px,9vh,100px);padding-top:28px;border-top:1px solid rgba(23,21,15,.14);">
+    <a href="Portfolio.dc.html" data-cursor="" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;letter-spacing:-.03em;color:#17150f;text-decoration:none;">Maxim Fedorov<span style="color:#2b29ff;">.</span></a>
+    <div style="display:flex;gap:24px;">
+      <a href="https://t.me/" data-cursor="" style="font-family:'Hanken Grotesk';font-size:13px;color:rgba(23,21,15,.6);text-decoration:none;">Telegram</a>
+      <a href="#" data-cursor="" style="font-family:'Hanken Grotesk';font-size:13px;color:rgba(23,21,15,.6);text-decoration:none;">LinkedIn</a>
+      <a href="#" data-cursor="" style="font-family:'Hanken Grotesk';font-size:13px;color:rgba(23,21,15,.6);text-decoration:none;">Behance</a>
+    </div>
+    <span style="font-family:'Hanken Grotesk';font-size:13px;color:rgba(23,21,15,.4);">© 2026 — Open to work</span>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;}}">
+class Component extends DCLogic {
+  ringRef = React.createRef();
+  dotRef = React.createRef();
+  burgerRef = React.createRef();
+  mobileMenuRef = React.createRef();
+  menuCloseRef = React.createRef();
+  mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+  cur = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+  cScale = 1; cScaleTarget = 1;
+
+  componentDidMount() {
+    this.useCursor = !window.matchMedia('(pointer:coarse)').matches;
+    if (!this.useCursor) {
+      try { document.body.style.cursor = 'auto'; } catch (e) {}
+      if (this.ringRef.current) this.ringRef.current.style.display = 'none';
+      if (this.dotRef.current) this.dotRef.current.style.display = 'none';
+    }
+    this.onMove = (e) => { this.mouse.x = e.clientX; this.mouse.y = e.clientY; };
+    this.onOver = (e) => {
+      if (e.target.closest && e.target.closest('[data-cursor]')) {
+        const d = this.dotRef.current;
+        if (d) { d.style.width = '40px'; d.style.height = '40px'; d.style.backgroundColor = 'transparent'; d.style.borderColor = 'rgba(43,41,255,0.85)'; }
+      }
+    };
+    this.onOut = (e) => {
+      if (e.target.closest && e.target.closest('[data-cursor]')) {
+        const d = this.dotRef.current;
+        if (d) { d.style.width = '9px'; d.style.height = '9px'; d.style.backgroundColor = '#2b29ff'; d.style.borderColor = 'transparent'; }
+      }
+    };
+    document.addEventListener('mousemove', this.onMove);
+    document.addEventListener('mouseover', this.onOver);
+    document.addEventListener('mouseout', this.onOut);
+    this.setupReveal();
+    this.setupMenu();
+    this.loop = this.loop.bind(this);
+    this.raf = requestAnimationFrame(this.loop);
+  }
+
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    document.removeEventListener('mousemove', this.onMove);
+    document.removeEventListener('mouseover', this.onOver);
+    document.removeEventListener('mouseout', this.onOut);
+    if (this.checkReveal) { window.removeEventListener('scroll', this.checkReveal); window.removeEventListener('resize', this.checkReveal); }
+    try { document.body.style.cursor = 'auto'; } catch (e) {}
+  }
+
+  setupMenu() {
+    const open = () => { if (this.mobileMenuRef.current) this.mobileMenuRef.current.classList.add('open'); try { document.documentElement.style.overflow = 'hidden'; } catch (e) {} };
+    const close = () => { if (this.mobileMenuRef.current) this.mobileMenuRef.current.classList.remove('open'); try { document.documentElement.style.overflow = ''; } catch (e) {} };
+    if (this.burgerRef.current) this.burgerRef.current.addEventListener('click', open);
+    if (this.menuCloseRef.current) this.menuCloseRef.current.addEventListener('click', close);
+    if (this.mobileMenuRef.current) this.mobileMenuRef.current.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+  }
+
+  setupReveal() {
+    this.reveals = [...document.querySelectorAll('[data-reveal]')];
+    this.checkReveal = () => {
+      const vh = window.innerHeight || 800;
+      this.reveals = this.reveals.filter((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.92 && r.bottom > -40) { el.style.opacity = '1'; el.style.transform = 'none'; return false; }
+        return true;
+      });
+    };
+    window.addEventListener('scroll', this.checkReveal, { passive: true });
+    window.addEventListener('resize', this.checkReveal);
+    this.checkReveal();
+    setTimeout(this.checkReveal, 120);
+    setTimeout(this.checkReveal, 600);
+  }
+
+  loop() {
+    if (this.useCursor) {
+      this.cur.x += (this.mouse.x - this.cur.x) * 0.16;
+      this.cur.y += (this.mouse.y - this.cur.y) * 0.16;
+      if (this.dotRef.current) this.dotRef.current.style.transform = `translate(${this.mouse.x}px,${this.mouse.y}px) translate(-50%,-50%)`;
+    }
+    this.raf = requestAnimationFrame(this.loop);
+  }
+
+  renderVals() {
+    return { ringRef: this.ringRef, dotRef: this.dotRef, burgerRef: this.burgerRef, mobileMenuRef: this.mobileMenuRef, menuCloseRef: this.menuCloseRef };
+  }
+}
+</script>
+</body>
+</html>
