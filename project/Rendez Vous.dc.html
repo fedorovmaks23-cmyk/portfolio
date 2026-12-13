@@ -36,6 +36,8 @@
   [data-talk]:hover{color:#ece7df !important;border-color:#2b29ff !important;}
   [data-talk]:hover::before{transform:translateY(0);}
   @media (max-width:700px){ [data-figlabel]{display:none !important;} }
+  :root{--media-top:clamp(84px,13vh,165px);--media-top-hero:clamp(60px,9vh,108px);--media-top-phones:clamp(96px,15vh,180px);--sec-top:clamp(100px,16vh,200px);--media-bottom:clamp(84px,13vh,165px);--hero-bottom:clamp(48px,7.5vh,96px);--media-caption:32px;}
+  @media (max-width:700px){:root{--media-top:36px;--media-top-hero:28px;--media-top-phones:40px;--sec-top:24px;--media-bottom:40px;--hero-bottom:32px;--media-caption:12px;}}
   @media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1 !important;transform:none !important;transition:none !important;}}
 </style>
 </helmet>
@@ -91,92 +93,92 @@
   </div>
 </header>
 
-<section style="position:relative;z-index:10;padding:0 clamp(20px,4vw,56px) clamp(48px,7.5vh,96px);">
-  <figure data-reveal="" style="margin:clamp(60px,9vh,108px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+<section style="position:relative;z-index:10;padding:0 clamp(20px,4vw,56px) var(--hero-bottom);">
+  <figure data-reveal="" style="margin:var(--media-top-hero) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/694;border-radius:14px;overflow:hidden;background-color:#efefef;">
       
       <img fetchpriority="high" decoding="async" width="1440" height="694" src="assets/rendezvous-hero-2880-hq.webp" srcset="assets/rendezvous-hero-1440-hq.webp 1440w, assets/rendezvous-hero-2880-hq.webp 2880w, assets/rendezvous-hero-4320-hq.webp 4320w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Rendez Vous home page, first screen" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
-    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;"><strong style="color:#17150f;font-weight:600;">What I did.</strong> Designed the online store in Figma: 14 pages, each in desktop (1920 px) and mobile (390 px), plus the shared components.</figcaption>
+    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;"><strong style="color:#17150f;font-weight:600;">What I did.</strong> Designed the online store in Figma: 14 pages, each in desktop (1920 px) and mobile (390 px), plus the shared components.</figcaption>
   </figure>
 </section>
 
-<section style="position:relative;z-index:10;padding:clamp(100px,16vh,200px) clamp(20px,4vw,56px) clamp(84px,13vh,165px);">
+<section style="position:relative;z-index:10;padding:var(--sec-top) clamp(20px,4vw,56px) var(--media-bottom);">
   <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="display:flex;gap:16px;align-items:baseline;"><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">Categories come before the product grid</h2></div>
     <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">The first screen is a campaign image with one featured product in the corner. Right under it, four large tiles (Home, Travel, Gift ideas, Collections) lead into the catalog.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:16px;">Each campaign block after that has a short headline with one italic phrase, a Shop now button, and a row of products that continues past the screen edge. A shopper who comes without a specific item can pick a direction first, so the home page does not start with a long product grid. The trade-off is that the products sit one tap deeper, which is why each campaign block repeats a Shop now button.</p></div>
   </div>
-  <figure data-reveal="" style="margin:clamp(84px,13vh,165px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+  <figure data-reveal="" style="margin:var(--media-top) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/925;border-radius:14px;overflow:hidden;background-color:#efefef;">
       
       <img loading="lazy" decoding="async" width="1440" height="925" src="assets/rendezvous-categories-2880-hq.webp" srcset="assets/rendezvous-categories-1440-hq.webp 1440w, assets/rendezvous-categories-2880-hq.webp 2880w, assets/rendezvous-categories-4320-hq.webp 4320w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Category tiles on the home page" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
-    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Category tiles under the page headline.</figcaption>
+    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Category tiles under the page headline.</figcaption>
   </figure>
-  <figure data-reveal="" style="margin:clamp(84px,13vh,165px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+  <figure data-reveal="" style="margin:var(--media-top) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/1010;border-radius:14px;overflow:hidden;background-color:#efefef;">
       
       <img loading="lazy" decoding="async" width="1440" height="1010" src="assets/rendezvous-collection-2880-hq.webp" srcset="assets/rendezvous-collection-1440-hq.webp 1440w, assets/rendezvous-collection-2880-hq.webp 2880w, assets/rendezvous-collection-4320-hq.webp 4320w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Home collection block with a product row" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
-    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Campaign block with a headline, a Shop now button and a product row.</figcaption>
+    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Campaign block with a headline, a Shop now button and a product row.</figcaption>
   </figure>
 </section>
 
-<section style="position:relative;z-index:10;padding:clamp(100px,16vh,200px) clamp(20px,4vw,56px) clamp(84px,13vh,165px);">
+<section style="position:relative;z-index:10;padding:var(--sec-top) clamp(20px,4vw,56px) var(--media-bottom);">
   <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="display:flex;gap:16px;align-items:baseline;"><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">Catalog and product page keep the actions in the same place</h2></div>
     <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">The catalog is a four-column grid. Each card shows the name and price, and a + Add to cart button, so an item can be added without opening it. A red badge marks discounted items, and Sort by and Filter sit in the top right corner.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:16px;">On the product page the photos run down the left and the choices sit on the right: size, colour, quantity, Add to cart and Buy now. More information opens in accordions, and the heart saves the item to the wishlist. The Add to cart button on the card keeps the quick path short for someone who already knows what they want, and the product page keeps the same buttons in the same corner, so the choice and the buy action are never on different screens. A quick view or a separate comparison page would have added another step, so the catalog stays one grid.</p></div>
   </div>
-  <figure data-reveal="" style="margin:clamp(84px,13vh,165px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+  <figure data-reveal="" style="margin:var(--media-top) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/1300;border-radius:14px;overflow:hidden;background-color:#efefef;">
       
       <img loading="lazy" decoding="async" width="1440" height="1300" src="assets/rendezvous-catalog-2880-hq.webp" srcset="assets/rendezvous-catalog-1440-hq.webp 1440w, assets/rendezvous-catalog-2880-hq.webp 2880w, assets/rendezvous-catalog-4320-hq.webp 4320w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Catalog page with a four-column product grid" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
-    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Catalog: four columns, price and Add to cart on every card, Sort by and Filter on the right.</figcaption>
+    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Catalog: four columns, price and Add to cart on every card, Sort by and Filter on the right.</figcaption>
   </figure>
-  <figure data-reveal="" style="margin:clamp(84px,13vh,165px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+  <figure data-reveal="" style="margin:var(--media-top) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/750;border-radius:14px;overflow:hidden;background-color:#efefef;">
       
       <img loading="lazy" decoding="async" width="1440" height="750" src="assets/rendezvous-product-2880-hq.webp" srcset="assets/rendezvous-product-1440-hq.webp 1440w, assets/rendezvous-product-2880-hq.webp 2880w, assets/rendezvous-product-4320-hq.webp 4320w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Product page with gallery, size and colour selection" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
-    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Product page: gallery on the left, size, colour, quantity and the two buy buttons on the right.</figcaption>
+    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Product page: gallery on the left, size, colour, quantity and the two buy buttons on the right.</figcaption>
   </figure>
 </section>
 
-<section style="position:relative;z-index:10;padding:clamp(100px,16vh,200px) clamp(20px,4vw,56px) clamp(84px,13vh,165px);">
+<section style="position:relative;z-index:10;padding:var(--sec-top) clamp(20px,4vw,56px) var(--media-bottom);">
   <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="display:flex;gap:16px;align-items:baseline;"><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">The total and the checkout button sit at the top of the cart</h2></div>
     <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">The discount code, the total and Continue to checkout are in a panel at the top right, above the list of items, so the next step is visible without scrolling.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:16px;">Each line shows colour, size, price, quantity and Remove. A note under the button says that taxes and shipping are calculated at checkout. The panel stays at the top instead of the bottom of a long list, so with several items the shopper does not have to scroll to find the total or the way to pay. The price of delivery is not shown in the cart, because it depends on the address and is only known at checkout.</p></div>
   </div>
-  <figure data-reveal="" style="margin:clamp(84px,13vh,165px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+  <figure data-reveal="" style="margin:var(--media-top) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/1266;border-radius:14px;overflow:hidden;background-color:#efefef;">
       
       <img loading="lazy" decoding="async" width="1440" height="1266" src="assets/rendezvous-cart-2880-hq.webp" srcset="assets/rendezvous-cart-1440-hq.webp 1440w, assets/rendezvous-cart-2880-hq.webp 2880w, assets/rendezvous-cart-4320-hq.webp 4320w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Cart page with discount code, total and item list" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
-    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Cart: discount code and total at the top, items below.</figcaption>
+    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Cart: discount code and total at the top, items below.</figcaption>
   </figure>
 </section>
 
-<section style="position:relative;z-index:10;padding:clamp(100px,16vh,200px) clamp(20px,4vw,56px) clamp(84px,13vh,165px);">
+<section style="position:relative;z-index:10;padding:var(--sec-top) clamp(20px,4vw,56px) var(--media-bottom);">
   <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="display:flex;gap:16px;align-items:baseline;"><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">A store page with the hours and the way there</h2></div>
     <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">The Limassol page has a photo of the boutique, a short description, contact details, opening hours for each day with today highlighted, a Get direction button and a map below. Visiting the boutique is one of the three ways to buy, next to delivery and fitting, so the page puts the opening hours and the route first instead of a long story about the store. Today is highlighted so the shopper does not have to match the weekday to the list.</p></div>
   </div>
-  <figure data-reveal="" style="margin:clamp(84px,13vh,165px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+  <figure data-reveal="" style="margin:var(--media-top) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="position:relative;aspect-ratio:1440/780;border-radius:14px;overflow:hidden;background-color:#efefef;">
       
       <img loading="lazy" decoding="async" width="1440" height="780" src="assets/rendezvous-locator-2880-hq.webp" srcset="assets/rendezvous-locator-1440-hq.webp 1440w, assets/rendezvous-locator-2880-hq.webp 2880w, assets/rendezvous-locator-4320-hq.webp 4320w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="Store page for Limassol with hours and map" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
-    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Store page: hours for the week, today highlighted, and a map under the details.</figcaption>
+    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Store page: hours for the week, today highlighted, and a map under the details.</figcaption>
   </figure>
 </section>
 
-<section style="position:relative;z-index:10;padding:clamp(100px,16vh,200px) clamp(20px,4vw,56px) clamp(84px,13vh,165px);">
+<section style="position:relative;z-index:10;padding:var(--sec-top) clamp(20px,4vw,56px) var(--media-bottom);">
   <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="display:flex;gap:16px;align-items:baseline;"><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">Every page has its own phone layout</h2></div>
     <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">All 14 pages have a 390 px layout of their own. The menu becomes a burger, the catalog turns into two columns with a + button on every card, and Sort by and Filter share one line.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:16px;">On the product page the photo comes first and the details follow. In the cart, the price moves to the top right of each line. A phone has less width, so the pages are drawn again for 390 px instead of scaling the desktop down: the photo comes first on the product page, because the shopper decides by the picture, and the two-column catalog trades the size of each card for seeing more items per screen.</p></div>
   </div>
-  <figure data-reveal="" style="margin:clamp(96px,15vh,180px) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
+  <figure data-reveal="" style="margin:var(--media-top-phones) 0 0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(20px,3vw,44px);">
     <div style="flex:1 1 190px;max-width:260px;display:flex;flex-direction:column;align-items:center;">
       <div style="position:relative;width:100%;box-sizing:border-box;padding:8px;background:#17150f;border-radius:40px;box-shadow:inset 0 0 0 2px #3b382f;">
@@ -219,7 +221,7 @@
       <div style="margin-top:16px;font-family:'Hanken Grotesk';font-size:14px;color:rgba(23,21,15,.5);">Cart</div>
     </div>
     </div>
-    <figcaption style="margin:32px 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;">Mobile layouts at 390 px: the same flow as on desktop.</figcaption>
+    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;">Mobile layouts at 390 px: the same flow as on desktop.</figcaption>
   </figure>
 </section>
 
