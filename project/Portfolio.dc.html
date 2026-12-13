@@ -92,7 +92,7 @@
   </div>
 </div>
 
-<header style="position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,4vw,56px) clamp(40px,6vh,80px);box-sizing:border-box;">
+<header id="hero" style="position:relative;z-index:10;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,4vw,56px) clamp(40px,6vh,80px);box-sizing:border-box;">
   <p data-hero="" style="margin:0 0 clamp(22px,4vh,44px);max-width:540px;font-family:'Hanken Grotesk';font-weight:450;font-size:clamp(15px,1.4vw,19px);line-height:1.5;color:rgba(23,21,15,.62);transform:translateY(30px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);">
     I’m Maxim — a UX/UI &amp; product designer with 2 years of experience. I turn complex flows into clear, motion-led interfaces for web and mobile, from the first user flow to the shipped product.
   </p>
@@ -552,13 +552,19 @@ class Component extends DCLogic {
   resizeThree() {
     if (!this.renderer) return;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-    this.renderer.setSize(window.innerWidth, window.innerHeight, false);
-    this.camera.aspect = window.innerWidth / window.innerHeight;
+    const hero = document.getElementById('hero');
+    const cw = document.documentElement.clientWidth || window.innerWidth;
+    const ch = Math.max(1, (hero && hero.offsetHeight) || window.innerHeight);
+    this.threeRef.current.style.width = cw + 'px';
+    this.threeRef.current.style.height = ch + 'px';
+    this.renderer.setSize(cw, ch, false);
+    this.camera.aspect = cw / ch;
     this.camera.updateProjectionMatrix();
-    this.isMobile = window.innerWidth < 760;
-    this.blobBase = this.isMobile ? 0.46 : (window.innerWidth < 1200 ? 0.7 : 0.9);
+    this.isMobile = cw < 760 && cw / ch < 1;
+    this.blobBase = this.isMobile ? 0.46 : (cw < 1200 ? 0.7 : 0.9);
     const halfH = Math.tan((45 * Math.PI / 180) / 2) * this.camera.position.z;
     const halfW = halfH * this.camera.aspect;
+    this.blobBase = Math.min(this.blobBase, halfW * 0.7 / 1.25, halfH * (this.isMobile ? 0.3 : 0.7) / 1.25);
     this.blobX = this.isMobile ? -halfW * 0.04 : halfW * 0.52;
     this.blobY = this.isMobile ? halfH * 0.34 : -halfH * 0.02;
   }
