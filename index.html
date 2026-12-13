@@ -185,33 +185,23 @@
 
 <section id="work" style="position:relative;z-index:10;padding:clamp(80px,12vh,160px) clamp(20px,4vw,56px);">
   <style>
-    #work .wk-grid{display:grid;grid-template-columns:repeat(24,1fr);column-gap:clamp(16px,2vw,32px);row-gap:clamp(36px,5vw,72px);}
-    #work .wk-card{display:block;color:#17150f;text-decoration:none;opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);}
-    #work .wk-f.wk-wide{grid-column:span 8;}
-    #work .wk-f.wk-c10{grid-column:span 10;}
-    #work .wk-f.wk-c14{grid-column:span 14;}
-    #work .wk-f.wk-wide .wk-img{height:auto;}
-    #work .wk-f.wk-wide img{height:auto;object-fit:fill;}
-    #work .wk-s{grid-column:span 6;}
-    #work .wk-img{display:block;overflow:hidden;border-radius:12px;background:#dcd6cb;outline:1px solid rgba(23,21,15,.08);outline-offset:-1px;}
-    #work .wk-f .wk-img{height:clamp(240px,31vw,470px);}
-    #work .wk-s .wk-img{aspect-ratio:4/3;}
-    #work .wk-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,1,.3,1);}
+    #work .wk-grid{display:flex;flex-direction:column;row-gap:clamp(36px,5vw,72px);}
+    #work .wk-row{display:flex;align-items:flex-start;column-gap:clamp(16px,2vw,32px);}
+    #work .wk-card{display:block;flex:var(--r) 1 0;min-width:0;color:#17150f;text-decoration:none;opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);}
+    #work .wk-img{display:block;aspect-ratio:var(--r);overflow:hidden;border-radius:12px;background:#dcd6cb;outline:1px solid rgba(23,21,15,.08);outline-offset:-1px;}
+    #work .wk-img img{display:block;width:100%;height:100%;object-fit:fill;transition:transform .9s cubic-bezier(.16,1,.3,1);}
     #work .wk-meta{display:grid;grid-template-columns:1fr auto;column-gap:16px;row-gap:4px;margin-top:16px;padding:0 12px;align-items:baseline;}
     #work .wk-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-.025em;font-size:clamp(22px,2.3vw,32px);line-height:1.1;transition:color .3s ease;}
     #work .wk-s .wk-name{font-size:clamp(19px,1.8vw,24px);}
     #work .wk-cat{grid-column:1;font-family:'Hanken Grotesk';font-size:14px;color:rgba(23,21,15,.6);}
     #work .wk-yr{grid-column:2;grid-row:1;font-family:'Hanken Grotesk';font-size:14px;color:rgba(23,21,15,.6);}
-    #work .wk-card:hover .wk-img img,#work .wk-card:focus-visible .wk-img img{transform:scale(1.04);}
-    #work .wk-wide:hover .wk-img img,#work .wk-wide:focus-visible .wk-img img{transform:none;}
+    #work .wk-card:hover .wk-img img,#work .wk-card:focus-visible .wk-img img{transform:scale(1.03);}
     #work .wk-card:hover .wk-name,#work .wk-card:focus-visible .wk-name{color:#2b29ff;}
     #work .wk-card:focus-visible{outline:2px solid #2b29ff;outline-offset:6px;border-radius:12px;}
     #work .wk-all{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(40px,6vh,72px);font-family:'Hanken Grotesk';font-weight:600;font-size:16px;color:#2b29ff;text-decoration:none;}
     @media (max-width:900px){
-      #work .wk-f:nth-child(n){grid-column:span 24;}
-      #work .wk-f.wk-wide:nth-child(n){grid-column:span 24;}
-      #work .wk-f .wk-img{height:auto;aspect-ratio:16/10;}
-      #work .wk-s{grid-column:span 12;}
+      #work .wk-row{flex-direction:column;row-gap:clamp(36px,5vw,72px);}
+      #work .wk-card{flex:none;width:100%;}
       #work .wk-s .wk-meta{grid-template-columns:1fr;}
       #work .wk-s .wk-yr{grid-column:1;grid-row:auto;}
     }
@@ -222,44 +212,53 @@
     <span style="font-family:'Hanken Grotesk';font-weight:500;font-size:15px;color:rgba(23,21,15,.55);">2024 — 2026</span>
   </div>
   <div class="wk-grid">
-    <a class="wk-card wk-f wk-wide" data-cursor data-reveal href="project/Neea.dc.html" style="transition-delay:0.00s;">
-      <span class="wk-img" style="aspect-ratio:1600/838"><img src="project/covers/neea.jpg" alt="NEEA — cover" width="1600" height="838" decoding="async"></span>
+    <div class="wk-row">
+    <a class="wk-card" data-cursor data-reveal href="project/Neea.dc.html" style="--r:1.9093;transition-delay:0.00s;">
+      <span class="wk-img"><img src="project/covers/neea.jpg" alt="NEEA — cover" width="1600" height="838" decoding="async"></span>
       <span class="wk-meta"><span class="wk-name">NEEA</span><span class="wk-cat">Web · Fashion boutique</span><span class="wk-yr">2026</span></span>
     </a>
-    <a class="wk-card wk-f wk-wide" data-cursor data-reveal href="project/LAVE.dc.html" style="transition-delay:0.06s;">
-      <span class="wk-img" style="aspect-ratio:1600/900"><img src="project/covers/lave.jpg" alt="LAVÉ — cover" width="1600" height="900" decoding="async"></span>
+    <a class="wk-card" data-cursor data-reveal href="project/LAVE.dc.html" style="--r:1.7778;transition-delay:0.00s;">
+      <span class="wk-img"><img src="project/covers/lave.jpg" alt="LAVÉ — cover" width="1600" height="900" decoding="async"></span>
       <span class="wk-meta"><span class="wk-name">LAVÉ</span><span class="wk-cat">Web · Shopify studio</span><span class="wk-yr">2026</span></span>
     </a>
-    <a class="wk-card wk-f wk-wide" data-cursor data-reveal href="project/Rendez Vous.dc.html" style="transition-delay:0.12s;">
-      <span class="wk-img" style="aspect-ratio:2000/964"><img src="project/covers/rendez-vous.jpg" alt="Rendez Vous — cover" width="2000" height="964" decoding="async"></span>
+    </div>
+    <div class="wk-row">
+    <a class="wk-card" data-cursor data-reveal href="project/Rendez Vous.dc.html" style="--r:2.0747;transition-delay:0.06s;">
+      <span class="wk-img"><img src="project/covers/rendez-vous.jpg" alt="Rendez Vous — cover" width="2000" height="964" decoding="async"></span>
       <span class="wk-meta"><span class="wk-name">Rendez Vous</span><span class="wk-cat">Web · Fashion e-commerce</span><span class="wk-yr">2026</span></span>
     </a>
-    <a class="wk-card wk-f wk-c10" data-cursor data-reveal href="project/Red Barn.dc.html" style="transition-delay:0.12s;">
+    <a class="wk-card" data-cursor data-reveal href="project/Red Barn.dc.html" style="--r:1.6358;transition-delay:0.12s;">
       <span class="wk-img"><img src="project/covers/red-barn.png" alt="RED BARN — cover" width="1600" height="1000" decoding="async"></span>
       <span class="wk-meta"><span class="wk-name">RED BARN</span><span class="wk-cat">UX/UI · User Flow</span><span class="wk-yr">2025</span></span>
     </a>
-    <a class="wk-card wk-f wk-c14" data-cursor data-reveal href="project/Mendi.dc.html" style="transition-delay:0.18s;">
+    </div>
+    <div class="wk-row">
+    <a class="wk-card" data-cursor data-reveal href="project/Mendi.dc.html" style="--r:1.4713;transition-delay:0.18s;">
       <span class="wk-img"><img src="project/covers/mendi.png" alt="Mendi — cover" width="1600" height="1000" decoding="async"></span>
       <span class="wk-meta"><span class="wk-name">Mendi</span><span class="wk-cat">UX/UI · Mobile App</span><span class="wk-yr">2025</span></span>
     </a>
-    <a class="wk-card wk-s" data-cursor data-reveal href="project/DineOut.dc.html" style="transition-delay:0.00s;">
+    <a class="wk-card wk-s" data-cursor data-reveal href="project/DineOut.dc.html" style="--r:1.7841;transition-delay:0.00s;">
       <span class="wk-img"><img src="project/covers/dineout.png" alt="DineOut — cover" width="1600" height="1000" decoding="async"></span>
       <span class="wk-meta"><span class="wk-name">DineOut</span><span class="wk-cat">UX/UI · Mobile App</span><span class="wk-yr">2024</span></span>
     </a>
-    <a class="wk-card wk-s" data-cursor data-reveal href="project/GAMLY.dc.html" style="transition-delay:0.06s;">
+    <a class="wk-card wk-s" data-cursor data-reveal href="project/GAMLY.dc.html" style="--r:1.7385;transition-delay:0.06s;">
       <span class="wk-img"><img src="project/covers/gamly.png" alt="GAMLY — cover" width="1600" height="1000" decoding="async"></span>
       <span class="wk-meta"><span class="wk-name">GAMLY</span><span class="wk-cat">UX/UI · User Flow</span><span class="wk-yr">2024</span></span>
     </a>
-    <a class="wk-card wk-s" data-cursor data-reveal href="project/CHIKARUN.dc.html" style="transition-delay:0.12s;">
+    </div>
+    <div class="wk-row">
+    <a class="wk-card wk-s" data-cursor data-reveal href="project/CHIKARUN.dc.html" style="--r:1.7756;transition-delay:0.12s;">
       <span class="wk-img"><img src="project/covers/chikarun.png" alt="CHIKARUN — cover" width="1600" height="1000" decoding="async"></span>
       <span class="wk-meta"><span class="wk-name">CHIKARUN</span><span class="wk-cat">Special · Mini-Game</span><span class="wk-yr">2024</span></span>
     </a>
-    <a class="wk-card wk-s" data-cursor data-reveal href="project/Hermes CRM.dc.html" style="transition-delay:0.18s;">
+    <a class="wk-card wk-s" data-cursor data-reveal href="project/Hermes CRM.dc.html" style="--r:1.6319;transition-delay:0.18s;">
       <span class="wk-img"><img src="project/covers/hermes.png" alt="Hermes CRM — cover" width="1600" height="1000" decoding="async"></span>
       <span class="wk-meta"><span class="wk-name">Hermes CRM</span><span class="wk-cat">Yandex · CRM</span><span class="wk-yr">2024</span></span>
     </a>
+    </div>
+    </div>
   </div>
-  <a class="wk-all" href="project/Projects.dc.html" data-cursor>View all 10 projects <span aria-hidden="true">→</span></a>
+  <a class="wk-all" href="project/Projects.dc.html" data-cursor>View all 11 projects <span aria-hidden="true">→</span></a>
 </section>
 
 <section id="contact" style="position:relative;z-index:10;padding:clamp(80px,14vh,180px) clamp(20px,4vw,56px) clamp(40px,5vh,64px);border-top:1px solid rgba(23,21,15,.14);">
