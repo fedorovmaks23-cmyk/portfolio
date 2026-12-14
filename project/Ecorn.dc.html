@@ -46,21 +46,6 @@
   :root{--media-top:clamp(80px,11vh,136px);--media-top-hero:clamp(56px,7.5vh,80px);--media-caption:24px;--media-bottom:clamp(88px,14vh,168px);--sec-top:clamp(40px,6vh,80px);}
   @media (max-width:700px){:root{--media-top:36px;--media-top-hero:28px;--media-caption:12px;--media-bottom:40px;--sec-top:24px;}}
 
-  .ewk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1180px;margin:0 auto;}
-  .ewk-card{position:relative;aspect-ratio:452/620;border-radius:10px;overflow:hidden;background:#1a1b1c;}
-  .ewk-card img{display:block;}
-  .ewk-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .ewk-logo{position:absolute;top:1.2%;left:50%;transform:translateX(-50%);height:12%;width:46%;object-fit:contain;}
-  .ewk-panel{position:absolute;inset:-3px;background:#f0f0f0;clip-path:inset(0 100% 0 0);transition:clip-path .75s cubic-bezier(.33,0,.2,1);pointer-events:none;}
-  .ewk-card.on .ewk-panel,.ewk-card:hover .ewk-panel{clip-path:inset(0 0 0 0);}
-  .ewk-shot{position:absolute;top:3.4%;bottom:13%;left:50%;aspect-ratio:486/1127;transform:translateX(-50%);}
-  .ewk-shot img{width:100%;height:100%;object-fit:cover;border-radius:8px;}
-  .ewk-chip{position:absolute;left:50%;bottom:2.6%;transform:translateX(-50%);display:inline-flex;align-items:center;height:29px;padding:0 12px;border-radius:100px;border:1px solid rgba(0,0,0,.12);background:#fafafa;font-family:'Hanken Grotesk',sans-serif;font-size:13px;color:rgba(0,0,0,.6);white-space:nowrap;}
-  .ewk-lib{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:#1a1b1c;color:#f3f6f4;font-family:'Hanken Grotesk',sans-serif;font-size:clamp(15px,1.4vw,18px);line-height:1.35;}
-  .ewk-lib span{display:inline-block;padding:9px 16px;border-radius:6px;background:#fff;color:#0e0f10;font-size:13px;font-weight:600;}
-  @media (max-width:860px){.ewk-grid{grid-template-columns:1fr 1fr;}}
-  @media (max-width:520px){.ewk-grid{grid-template-columns:1fr;}}
-
   .sph{background:#f6f6f4;}
   .sph-stage{position:absolute;inset:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
   .sph-stage.is-drag{cursor:grabbing;}
@@ -164,39 +149,14 @@
 
 <section style="position:relative;z-index:10;padding:var(--sec-top) clamp(20px,4vw,56px) var(--media-bottom);">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;">
-    <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">The works grid wipes in the finished site when you point at a cover</h2>
-    <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">Each cover is a photograph of the client’s campaign with the logo on top. On hover a light panel wipes in from the left and shows the phone version of the site we built, with the project category under it, so the visitor sees the result without opening the case.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:14px;">The cards below play that hover one after another from left to right, holding each for a moment. Point at a card to play it yourself.</p></div>
+    <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">Covers carry the client campaign, and a phone screenshot wipes over each on hover</h2>
+    <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">The works grid shows each project as a photograph from the client’s campaign with the logo on top. On hover a light panel wipes in from the left with the phone version of the finished site and the project category, so the visitor sees the result without opening the case. The last tile is a quiet dark card that points to the full library.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:14px;">Above the grid sit the section heading, a short intro, a project search and category filters.</p></div>
   </div>
   <figure style="margin:var(--media-top) 0 0;">
-    <div data-ecorn-works class="ewk-grid">
-      <div class="ewk-card">
-        <img class="ewk-cover" loading="lazy" decoding="async" src="assets/ecorn-works/sabina-cover.webp" alt="Sabina Bilenko, project cover">
-        <img class="ewk-logo" loading="lazy" decoding="async" src="assets/ecorn-works/sabina-logo.webp" alt="">
-        <div class="ewk-panel" aria-hidden="true"><div class="ewk-shot"><img loading="lazy" decoding="async" src="assets/ecorn-works/sabina-shot.webp" alt=""></div><span class="ewk-chip">Fashion &amp; Apparel</span></div>
-      </div>
-      <div class="ewk-card">
-        <img class="ewk-cover" loading="lazy" decoding="async" src="assets/ecorn-works/lime-cover.webp" alt="LIMÉ, project cover">
-        <img class="ewk-logo" loading="lazy" decoding="async" src="assets/ecorn-works/lime-logo.svg" alt="">
-        <div class="ewk-panel" aria-hidden="true"><div class="ewk-shot"><img loading="lazy" decoding="async" src="assets/ecorn-works/lime-shot.webp" alt=""></div><span class="ewk-chip">Fashion &amp; Apparel</span></div>
-      </div>
-      <div class="ewk-card">
-        <img class="ewk-cover" loading="lazy" decoding="async" src="assets/ecorn-works/biomed-cover.webp" alt="Biomed, project cover">
-        <img class="ewk-logo" loading="lazy" decoding="async" src="assets/ecorn-works/biomed-logo.png" alt="">
-        <div class="ewk-panel" aria-hidden="true"><div class="ewk-shot"><img loading="lazy" decoding="async" src="assets/ecorn-works/biomed-shot.webp" alt=""></div><span class="ewk-chip">Beauty &amp; Health</span></div>
-      </div>
-      <div class="ewk-card">
-        <img class="ewk-cover" loading="lazy" decoding="async" src="assets/ecorn-works/celtara-cover.webp" alt="Celtara, project cover">
-        <img class="ewk-logo" loading="lazy" decoding="async" src="assets/ecorn-works/celtara-logo.svg" alt="">
-        <div class="ewk-panel" aria-hidden="true"><div class="ewk-shot"><img loading="lazy" decoding="async" src="assets/ecorn-works/celtara-shot.webp" alt=""></div><span class="ewk-chip">Beauty &amp; Health</span></div>
-      </div>
-      <div class="ewk-card">
-        <img class="ewk-cover" loading="lazy" decoding="async" src="assets/ecorn-works/splat-cover.webp" alt="SPLAT Mena, project cover">
-        <img class="ewk-logo" loading="lazy" decoding="async" src="assets/ecorn-works/splat-logo.svg" alt="">
-        <div class="ewk-panel" aria-hidden="true"><div class="ewk-shot"><img loading="lazy" decoding="async" src="assets/ecorn-works/splat-shot.webp" alt=""></div><span class="ewk-chip">Beauty &amp; Health</span></div>
-      </div>
-      <div class="ewk-card ewk-lib"><p style="margin:0;max-width:20ch;">Check out our library to see other cases.</p><span>See more</span></div>
+    <div style="position:relative;box-sizing:border-box;border-radius:7px;overflow:hidden;border:1px solid rgba(23,21,15,.12);background-color:#efefef;aspect-ratio:1440/1697;">
+      <img loading="lazy" decoding="async" width="1440" height="1697" src="assets/ecorn-works-section-1440.webp" srcset="assets/ecorn-works-section-1440.webp 1440w, assets/ecorn-works-section-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="The Our Works section of the live site: heading, search, category filters and a grid of five project covers with a library card" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
-    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Rebuilt for this case with the live site's covers and screenshots: the hover plays on each card in turn.</figcaption>
+    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">The Our Works section: heading, search, category filters and a grid of project covers.</figcaption>
   </figure>
 </section>
 
