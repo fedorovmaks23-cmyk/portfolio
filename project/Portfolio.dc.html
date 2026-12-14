@@ -101,10 +101,18 @@
 
 <div style="position:relative;z-index:10;overflow:hidden;padding:4vw 0;">
   <div style="width:110%;margin-left:-5%;transform:rotate(-3.5deg);overflow:hidden;padding:clamp(18px,2.6vw,34px) 0;background:#17150f;">
-  <div style="display:flex;width:max-content;animation:nord-marquee 26s linear infinite;white-space:nowrap;">
+  <div data-marquee style="display:flex;width:max-content;animation:nord-marquee 26s linear infinite;white-space:nowrap;">
     <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(29px,5.2vw,70px);letter-spacing:-.03em;color:#ece7df;padding-right:.4em;">UX/UI <span style="color:#2b29ff;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;width:.6em;height:.6em;vertical-align:.06em;flex:none;"><circle cx="12" cy="12" r="6"/></svg></span> Product <span style="color:#2b29ff;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;width:.6em;height:.6em;vertical-align:.06em;flex:none;"><circle cx="12" cy="12" r="6"/></svg></span> Mobile <span style="color:#2b29ff;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;width:.6em;height:.6em;vertical-align:.06em;flex:none;"><circle cx="12" cy="12" r="6"/></svg></span> Web <span style="color:#2b29ff;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;width:.6em;height:.6em;vertical-align:.06em;flex:none;"><circle cx="12" cy="12" r="6"/></svg></span> User Flows <span style="color:#2b29ff;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;width:.6em;height:.6em;vertical-align:.06em;flex:none;"><circle cx="12" cy="12" r="6"/></svg></span> </span>
     <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(29px,5.2vw,70px);letter-spacing:-.03em;color:#ece7df;padding-right:.4em;">UX/UI <span style="color:#2b29ff;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;width:.6em;height:.6em;vertical-align:.06em;flex:none;"><circle cx="12" cy="12" r="6"/></svg></span> Product <span style="color:#2b29ff;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;width:.6em;height:.6em;vertical-align:.06em;flex:none;"><circle cx="12" cy="12" r="6"/></svg></span> Mobile <span style="color:#2b29ff;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;width:.6em;height:.6em;vertical-align:.06em;flex:none;"><circle cx="12" cy="12" r="6"/></svg></span> Web <span style="color:#2b29ff;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;width:.6em;height:.6em;vertical-align:.06em;flex:none;"><circle cx="12" cy="12" r="6"/></svg></span> User Flows <span style="color:#2b29ff;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;width:.6em;height:.6em;vertical-align:.06em;flex:none;"><circle cx="12" cy="12" r="6"/></svg></span> </span>
   </div>
+<script>
+(function(){var t=document.querySelector('[data-marquee]');if(!t)return;var base=t.children[0],w=t.parentNode;
+function fill(){while(t.children.length>1)t.removeChild(t.lastChild);var u=base.getBoundingClientRect().width;if(!u)return;
+var n=Math.max(1,Math.ceil(w.getBoundingClientRect().width/u)+1),i;
+for(i=1;i<2*n;i++){var c=base.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c);}}
+fill();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fill);
+var r;addEventListener('resize',function(){clearTimeout(r);r=setTimeout(fill,150);});})();
+</script>
   </div>
 </div>
 
