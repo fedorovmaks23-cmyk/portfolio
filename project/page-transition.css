@@ -1,12 +1,23 @@
-/* Card click -> case page slides in from below (mirrors the loader exit, same easing and .55s).
+/* Card click -> case page slides in from below (mirrors the loader exit).
    Cross-document View Transitions: unsupported browsers just navigate normally. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition-group(root) { animation-duration: .55s; }
-  ::view-transition-old(root) { animation: none; }
+  ::view-transition-group(root) { animation-duration: .65s; }
+  ::view-transition-old(root) {
+    animation: mf-slide-away .65s cubic-bezier(.65, 0, .35, 1) both;
+  }
   ::view-transition-new(root) {
-    animation: mf-slide-up .55s cubic-bezier(.85, 0, .15, 1) both;
+    animation: mf-slide-up .65s cubic-bezier(.65, 0, .35, 1) both;
     mix-blend-mode: normal;
   }
   @keyframes mf-slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes mf-slide-away { from { transform: translateY(0); } to { transform: translateY(-12%); } }
+}
+
+/* The case page renders with React after load. Paint the page colour at once so
+   the incoming panel is never white, and fade the content in when it mounts. */
+html { background: #ece7df; }
+@media (prefers-reduced-motion: no-preference) {
+  #dc-root { animation: mf-content-in .4s ease-out both; }
+  @keyframes mf-content-in { from { opacity: 0; } to { opacity: 1; } }
 }
