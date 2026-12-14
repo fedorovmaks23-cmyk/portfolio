@@ -42,7 +42,7 @@
 
 <canvas ref="{{ threeRef }}" style="position:absolute;top:0;left:0;width:100vw;height:100vh;z-index:2;pointer-events:none;"></canvas>
 
-<div ref="{{ dotRef }}" style="position:fixed;top:0;left:0;width:9px;height:9px;background:#2b29ff;border:1.5px solid transparent;box-sizing:border-box;border-radius:50%;z-index:9998;pointer-events:none;will-change:transform;transition:width .32s cubic-bezier(.16,1,.3,1),height .32s cubic-bezier(.16,1,.3,1),background-color .32s ease,border-color .32s ease;"></div>
+<div ref="{{ dotRef }}" style="position:fixed;top:0;left:0;width:10px;height:10px;background:#2b29ff;border:2px solid transparent;box-sizing:border-box;border-radius:50%;z-index:9998;pointer-events:none;will-change:transform;transition:width .32s cubic-bezier(.16,1,.3,1),height .32s cubic-bezier(.16,1,.3,1),background-color .32s ease,border-color .32s ease;"></div>
 
 <div ref="{{ previewRef }}" style="position:fixed;top:0;left:0;width:340px;height:230px;z-index:60;pointer-events:none;opacity:0;will-change:transform,opacity;transition:opacity .4s cubic-bezier(.16,1,.3,1);">
   <div ref="{{ previewClipRef }}" style="position:absolute;inset:0;border-radius:10px;overflow:hidden;box-shadow:0 34px 90px rgba(23,21,15,0.4);clip-path:inset(100% 0% 0% 0%);transition:clip-path .72s cubic-bezier(.76,0,.24,1);">
@@ -107,11 +107,11 @@
 
 <section id="work" style="position:relative;z-index:10;padding:clamp(80px,12vh,160px) clamp(20px,4vw,56px);">
   <style>
-    #work .wk-grid{display:flex;flex-direction:column;row-gap:clamp(36px,5vw,72px);container-type:inline-size;--wk-h:calc((100cqw - clamp(16px,2vw,32px)) / 3.7);}
+    #work .wk-grid{display:flex;flex-direction:column;row-gap:clamp(36px,5vw,72px);}
     #work .wk-row{display:flex;align-items:flex-start;column-gap:clamp(16px,2vw,32px);}
     #work .wk-card{display:block;flex:var(--r) 1 0;min-width:0;color:#17150f;text-decoration:none;opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);}
-    #work .wk-img{display:block;height:var(--wk-h);overflow:hidden;border-radius:6px;background:#dcd6cb;outline:1px solid rgba(23,21,15,.08);outline-offset:-1px;}
-    #work .wk-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,1,.3,1);}
+    #work .wk-img{display:block;aspect-ratio:var(--r);overflow:hidden;border-radius:6px;background:#dcd6cb;outline:1px solid rgba(23,21,15,.08);outline-offset:-1px;}
+    #work .wk-img img{display:block;width:100%;height:100%;object-fit:fill;transition:transform .9s cubic-bezier(.16,1,.3,1);}
     #work .wk-meta{display:grid;grid-template-columns:1fr auto;column-gap:16px;row-gap:4px;margin-top:16px;padding:0 12px;align-items:baseline;}
     #work .wk-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-.025em;font-size:clamp(22px,2.3vw,32px);line-height:1.1;transition:color .3s ease;}
     #work .wk-s .wk-name{font-size:clamp(19px,1.8vw,24px);}
@@ -124,7 +124,6 @@
     @media (max-width:900px){
       #work .wk-row{flex-direction:column;row-gap:clamp(36px,5vw,72px);}
       #work .wk-card{flex:none;width:100%;}
-      #work .wk-grid{--wk-h:calc(100cqw / 1.8);}
       #work .wk-s .wk-meta{grid-template-columns:1fr;}
       #work .wk-s .wk-yr{grid-column:1;grid-row:auto;}
     }
@@ -267,7 +266,7 @@ class Component extends DCLogic {
     this.onOut = (e) => {
       if (e.target.closest && e.target.closest('[data-cursor]')) {
         const d = this.dotRef.current;
-        if (d) { d.style.width = '9px'; d.style.height = '9px'; d.style.backgroundColor = '#2b29ff'; d.style.borderColor = 'transparent'; }
+        if (d) { d.style.width = '10px'; d.style.height = '10px'; d.style.backgroundColor = '#2b29ff'; d.style.borderColor = 'transparent'; }
       }
     };
     this.onScroll = () => { this.scrollP = Math.min(1, window.scrollY / (window.innerHeight || 1)); };
@@ -395,7 +394,7 @@ class Component extends DCLogic {
     if (this.useCursor) {
       this.cur.x += (this.mouse.x - this.cur.x) * 0.16;
       this.cur.y += (this.mouse.y - this.cur.y) * 0.16;
-      if (this.dotRef.current) this.dotRef.current.style.transform = `translate(${this.mouse.x}px,${this.mouse.y}px) translate(-50%,-50%)`;
+      if (this.dotRef.current) this.dotRef.current.style.transform = `translate(${Math.round(this.mouse.x)}px,${Math.round(this.mouse.y)}px) translate(-50%,-50%)`;
     }
     this.pv.x += (this.mouse.x - this.pv.x) * 0.13;
     this.pv.y += (this.mouse.y - this.pv.y) * 0.13;
