@@ -230,6 +230,7 @@ class Component extends DCLogic {
   pv = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
   cScale = 1; cScaleTarget = 1; t = 0; pvActive = false;
   spinY = 0; mxL = 0; myL = 0; mAmp = 0; scrollP = 0; blobReveal = 0; blobTarget = 0; blobBase = 1;
+  rotOffX = 0; rotOffY = 0; pMouseX = 0; pMouseY = 0;
   blobHover = false; blobDown = false; dragK = 0; blobR = 0; blobSX = 0; blobSY = 0; lastTarget = null; mouseIn = true;
 
   componentDidMount() {
@@ -470,15 +471,21 @@ class Component extends DCLogic {
     if (this.renderer && this.blob) {
       this.uniforms.uTime.value = this.t * 1.7;
       this.blobReveal += (this.blobTarget - this.blobReveal) * 0.045;
-      this.dragK += ((this.blobDown ? 1 : 0) - this.dragK) * (this.blobDown ? 0.12 : 0.07);
+      this.dragK += ((this.blobDown ? 1 : 0) - this.dragK) * (this.blobDown ? 0.08 : 0.06);
       this.uniforms.uAmp.value = ((this.isMobile ? 0.15 : 0.3) + this.dragK * (0.7 + 0.3 * this.mAmp) * (this.isMobile ? 0.22 : 0.5)) * this.blobReveal;
       this.spinY += 0.0026;
       const ty = (this.mouse.x / window.innerWidth - 0.5);
       const tx = (this.mouse.y / window.innerHeight - 0.5);
       this.mxL += (ty - this.mxL) * 0.05;
       this.myL += (tx - this.myL) * 0.05;
-      // original sensitivity by default, boosted only while the ball is pressed (dragK eases 0..1)
-      this.blob.rotation.set(this.myL * (0.7 + 4.1 * this.dragK), this.spinY + this.mxL * (0.9 + 5.5 * this.dragK), 0);
+      // Original mouse-driven rotation always. While pressed, mouse movement is integrated into an
+      // extra angle offset (relative drag), so nothing jumps on press or release.
+      if (this.blobDown) {
+        this.rotOffX += (this.mouse.y - this.pMouseY) / (window.innerHeight || 1) * 4.1 * this.dragK;
+        this.rotOffY += (this.mouse.x - this.pMouseX) / (window.innerWidth || 1) * 5.5 * this.dragK;
+      }
+      this.pMouseX = this.mouse.x; this.pMouseY = this.mouse.y;
+      this.blob.rotation.set(this.myL * 0.7 + this.rotOffX, this.spinY + this.mxL * 0.9 + this.rotOffY, 0);
       const sc = this.blobBase * (0.12 + 0.88 * this.blobReveal);
       this.blob.scale.setScalar(Math.max(0.0001, sc));
       this.blob.position.set(this.blobX || 0, (this.blobY || 0), 0);

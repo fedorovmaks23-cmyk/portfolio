@@ -309,6 +309,7 @@ var r;addEventListener('resize',function(){clearTimeout(r);r=setTimeout(fill,150
   let spinY = 0, mxL = 0, myL = 0;
   let blobReveal = 0, blobTarget = 0, blobBase = 1;
   let blobX = 0, blobY = 0;
+  let rotOffX = 0, rotOffY = 0, pMouseX = 0, pMouseY = 0;
   let blobHover = false, blobDown = false, dragK = 0, blobR = 0, blobSX = 0, blobSY = 0, lastTarget = null, mouseIn = true;
   let isMobile = false;
   let renderer, scene, camera, blob, uniforms;
@@ -649,15 +650,21 @@ var r;addEventListener('resize',function(){clearTimeout(r);r=setTimeout(fill,150
     if (renderer && blob) {
       uniforms.uTime.value = t * 1.7;
       blobReveal += (blobTarget - blobReveal) * 0.045;
-      dragK += ((blobDown ? 1 : 0) - dragK) * (blobDown ? 0.12 : 0.07);
+      dragK += ((blobDown ? 1 : 0) - dragK) * (blobDown ? 0.08 : 0.06);
       uniforms.uAmp.value = ((isMobile ? 0.15 : 0.3) + dragK * (0.7 + 0.3 * mAmp) * (isMobile ? 0.22 : 0.5)) * blobReveal;
       spinY += 0.0026;
       const ty = (mouse.x / window.innerWidth - 0.5);
       const tx = (mouse.y / window.innerHeight - 0.5);
       mxL += (ty - mxL) * 0.05;
       myL += (tx - myL) * 0.05;
-      // original sensitivity by default, boosted only while the ball is pressed (dragK eases 0..1)
-      blob.rotation.set(myL * (0.7 + 4.1 * dragK), spinY + mxL * (0.9 + 5.5 * dragK), 0);
+      // Original mouse-driven rotation always. While pressed, mouse movement is integrated into an
+      // extra angle offset (relative drag), so nothing jumps on press or release.
+      if (blobDown) {
+        rotOffX += (mouse.y - pMouseY) / (window.innerHeight || 1) * 4.1 * dragK;
+        rotOffY += (mouse.x - pMouseX) / (window.innerWidth || 1) * 5.5 * dragK;
+      }
+      pMouseX = mouse.x; pMouseY = mouse.y;
+      blob.rotation.set(myL * 0.7 + rotOffX, spinY + mxL * 0.9 + rotOffY, 0);
       const sc = blobBase * (0.12 + 0.88 * blobReveal);
       blob.scale.setScalar(Math.max(0.0001, sc));
       blob.position.set(blobX, blobY, 0);
