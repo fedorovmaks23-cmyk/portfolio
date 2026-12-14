@@ -44,7 +44,9 @@ html { background: #ece7df; }
   nav { view-transition-name: site-header; }
   ::view-transition-group(site-header) { animation: none; z-index: 10; }
   ::view-transition-old(site-header) { animation: none; }
-  ::view-transition-new(site-header) { animation: none; }
+  /* only ever one header on screen: the old one stays still for the whole slide and
+     the incoming page's own header is not drawn until the transition is over */
+  ::view-transition-new(site-header) { display: none; }
   /* the header copy of Back is part of the page that slides away: drop it (and the
      logo shift) before the old page is captured */
   html.mf-leaving .mf-hb { display: none !important; }
