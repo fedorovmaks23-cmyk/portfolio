@@ -86,7 +86,7 @@
       btn.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 5.5L3.5 12l6.5 6.5"/></svg><span>Back</span>';
       document.body.appendChild(btn);
       addEventListener('resize', function () { if (state) place(); });
-      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('mf-hb-ready'); }); });
+      setTimeout(function () { root.classList.add('mf-hb-ready'); }, 120);
     }
     btn.href = orig.getAttribute('href');
     // look exactly like the page's own Back link: same colour, font and size
@@ -115,7 +115,7 @@
   addEventListener('pageswap', function () { root.classList.add('mf-leaving'); });
   addEventListener('pageshow', function () { root.classList.remove('mf-leaving'); });
 
-  function queue() { if (!queued) { queued = true; requestAnimationFrame(sync); } }
+  function queue() { if (!queued) { queued = true; setTimeout(sync, 30); } }
   function boot() {
     sync();
     new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
