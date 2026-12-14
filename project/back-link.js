@@ -20,7 +20,9 @@
    Driven by one IntersectionObserver (no scroll handlers). On narrow screens the
    header copy is just the arrow. It is a normal <a> with the text "Back", so the
    history-aware click handler above and the page transition treat it like the
-   original link. Not used on list pages (they have no Back link). */
+   original link. Not used on list pages (they have no Back link).
+   The case pages are rendered by React, which can replace the header and the Back
+   link after load, so everything is looked up again whenever the DOM changes. */
 (function () {
   var NAV_PAD = 12;
   var css = [
@@ -38,63 +40,75 @@
     '@media (prefers-reduced-motion:reduce){.mf-hb,html.mf-hb-ready nav > a:first-child{transition:none !important;}}'
   ].join('\n');
 
-  var tries = 0;
-  function init() {
-    var nav = document.querySelector('nav');
-    var logo = nav && nav.querySelector(':scope > a');
-    if (!nav || !logo) return false;
-    var orig = null, links = document.querySelectorAll('a');
+  var root = document.documentElement, btn, io, watched, state = false, queued = false;
+
+  function isBack(el) { return /^\s*Back\s*$/i.test(el.textContent); }
+  function findOrig(nav) {
+    var links = document.querySelectorAll('a');
     for (var i = 0; i < links.length; i++) {
-      if (!nav.contains(links[i]) && /^\s*Back\s*$/i.test(links[i].textContent)) { orig = links[i]; break; }
+      if (!nav.contains(links[i]) && links[i] !== btn && isBack(links[i])) return links[i];
     }
-    if (!nav || !logo || !orig) return false;
-
-    var st = document.createElement('style');
-    st.textContent = css;
-    document.head.appendChild(st);
-
-    var a = document.createElement('a');
-    a.className = 'mf-hb';
-    a.setAttribute('data-cursor', '');
-    a.setAttribute('aria-label', 'Back');
-    a.setAttribute('tabindex', '-1');
-    a.href = orig.getAttribute('href');
-    a.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 5.5L3.5 12l6.5 6.5"/></svg><span>Back</span>';
-    document.body.appendChild(a);
-
-    function place() {
-      var r = nav.getBoundingClientRect(), nr = logo.offsetLeft;
-      a.style.left = nr + 'px';
-      a.style.top = Math.round(r.top + (r.height - 40) / 2) + 'px';
-    }
-    place();
-    addEventListener('resize', place);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-
-    var root = document.documentElement;
-    function set(on) {
-      root.classList.toggle('mf-hb-on', on);
-      a.tabIndex = on ? 0 : -1;
-    }
-    if ('IntersectionObserver' in window) {
-      // Counts as "gone" once it passes under the fixed header.
-      var top = Math.round(nav.getBoundingClientRect().height) + NAV_PAD;
-      new IntersectionObserver(function (es) {
-        var e = es[es.length - 1];
-        set(!e.isIntersecting && e.boundingClientRect.bottom < top + NAV_PAD * 2);
-      }, { rootMargin: '-' + top + 'px 0px 0px 0px', threshold: 0 }).observe(orig);
-    }
-    // enable the logo transition only after first paint, so nothing animates on load
-    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('mf-hb-ready'); }); });
-    return true;
+    return null;
   }
 
+  // Header geometry is read when the button is shown, never cached.
+  function place() {
+    var nav = document.querySelector('nav'), logo = nav && nav.querySelector(':scope > a');
+    if (!logo || !btn) return;
+    var nr = nav.getBoundingClientRect(), lr = logo.getBoundingClientRect();
+    var logoLeft = logo.offsetLeft; // layout position, ignores the shift transform
+    btn.style.left = (nr.left + logoLeft) + 'px';
+    btn.style.top = Math.round(nr.top + (nr.height - 40) / 2) + 'px';
+  }
+
+  function set(on) {
+    if (on) place();
+    state = on;
+    root.classList.toggle('mf-hb-on', on);
+    btn.tabIndex = on ? 0 : -1;
+  }
+
+  function sync() {
+    queued = false;
+    var nav = document.querySelector('nav');
+    if (!nav || !nav.querySelector(':scope > a')) return;
+    var orig = findOrig(nav);
+    if (!orig) return;
+    if (!btn) {
+      var st = document.createElement('style');
+      st.textContent = css;
+      document.head.appendChild(st);
+      btn = document.createElement('a');
+      btn.className = 'mf-hb';
+      btn.setAttribute('data-cursor', '');
+      btn.setAttribute('aria-label', 'Back');
+      btn.tabIndex = -1;
+      btn.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 5.5L3.5 12l6.5 6.5"/></svg><span>Back</span>';
+      document.body.appendChild(btn);
+      addEventListener('resize', function () { if (state) place(); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('mf-hb-ready'); }); });
+    }
+    btn.href = orig.getAttribute('href');
+    if (orig !== watched && 'IntersectionObserver' in window) {
+      if (io) io.disconnect();
+      watched = orig;
+      var top = Math.round(nav.getBoundingClientRect().height) + NAV_PAD;
+      // "gone" = scrolled up past the fixed header (not merely below the fold)
+      io = new IntersectionObserver(function (es) {
+        var e = es[es.length - 1];
+        var r = e.boundingClientRect;
+        // only after real scrolling, and never from an unlaid-out (0x0) element
+        set(!e.isIntersecting && r.height > 0 && window.scrollY > 0 && r.bottom < top + NAV_PAD * 2);
+      }, { rootMargin: '-' + top + 'px 0px 0px 0px', threshold: 0 });
+      io.observe(orig);
+    }
+  }
+
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(sync); } }
   function boot() {
-    if (init()) return;
-    var mo = new MutationObserver(function () {
-      if (init() || ++tries > 400) mo.disconnect();
-    });
-    mo.observe(document.documentElement, { childList: true, subtree: true });
+    sync();
+    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (state) place(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
