@@ -1,0 +1,12 @@
+/* Card click -> case page slides in from below (mirrors the loader exit, same easing and .55s).
+   Cross-document View Transitions: unsupported browsers just navigate normally. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: .55s; }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) {
+    animation: mf-slide-up .55s cubic-bezier(.85, 0, .15, 1) both;
+    mix-blend-mode: normal;
+  }
+  @keyframes mf-slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+}
