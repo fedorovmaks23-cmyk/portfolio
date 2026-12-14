@@ -9,3 +9,6 @@ wrangler.jsonc
 *.mp4
 *.webm
 *.mov
+
+# small looping case clips (each under 1 MB) are allowed
+!project/clips/*.mp4
