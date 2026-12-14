@@ -125,7 +125,7 @@
 
 <canvas id="three-canvas" style="position:absolute;top:0;left:0;width:100vw;height:100vh;z-index:2;pointer-events:none;"></canvas>
 
-<div id="dot-cursor" style="position:fixed;top:0;left:0;width:9px;height:9px;background:#2b29ff;border:1.5px solid transparent;box-sizing:border-box;border-radius:50%;z-index:9998;pointer-events:none;will-change:transform;transition:width .32s cubic-bezier(.16,1,.3,1),height .32s cubic-bezier(.16,1,.3,1),background-color .32s ease,border-color .32s ease;"></div>
+<div id="dot-cursor" style="position:fixed;top:0;left:0;width:10px;height:10px;background:#2b29ff;border:2px solid transparent;box-sizing:border-box;border-radius:50%;z-index:9998;pointer-events:none;will-change:transform;transition:width .32s cubic-bezier(.16,1,.3,1),height .32s cubic-bezier(.16,1,.3,1),background-color .32s ease,border-color .32s ease;"></div>
 
 <div id="loader" style="position:fixed;inset:0;z-index:9999;background:#ece7df;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,4vw,56px);box-sizing:border-box;transition:transform 1.1s cubic-bezier(.85,0,.15,1);">
   <div style="display:flex;justify-content:space-between;align-items:flex-start;">
@@ -338,8 +338,8 @@
   document.addEventListener('mouseout', (e) => {
     if (!useCursor || !dot) return;
     if (e.target.closest && e.target.closest('[data-cursor]')) {
-      dot.style.width = '9px';
-      dot.style.height = '9px';
+      dot.style.width = '10px';
+      dot.style.height = '10px';
       dot.style.backgroundColor = '#2b29ff';
       dot.style.borderColor = 'transparent';
     }
@@ -593,7 +593,7 @@
 
     // Cursor dot follows mouse exactly
     if (useCursor && dot) {
-      dot.style.transform = `translate(${mouse.x}px,${mouse.y}px) translate(-50%,-50%)`;
+      dot.style.transform = `translate(${Math.round(mouse.x)}px,${Math.round(mouse.y)}px) translate(-50%,-50%)`;
     }
 
     // Preview card follows with lag
