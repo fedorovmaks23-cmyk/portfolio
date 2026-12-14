@@ -27,6 +27,8 @@
   [data-talk]:hover::before{transform:translateY(0);}
   @keyframes nord-spin{to{transform:rotate(360deg);}}
   @media (pointer:coarse){body{cursor:auto;}}
+  #hero p, #hero h1{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+  body.blob-drag, body.blob-drag *{-webkit-user-select:none !important;user-select:none !important;}
   [data-burger]{display:none;width:46px;height:40px;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:none;border:none;padding:0;}
   [data-burger] span{display:block;width:26px;height:2px;background:#17150f;border-radius:2px;}
   [data-mobilemenu]{position:fixed;inset:0;z-index:60;background:#ece7df;transform:translateY(-100%);transition:transform .6s cubic-bezier(.76,0,.24,1);display:flex;flex-direction:column;}
@@ -43,7 +45,9 @@
 
 <canvas ref="{{ threeRef }}" style="position:absolute;top:0;left:0;width:100vw;height:100vh;z-index:2;pointer-events:none;"></canvas>
 
-<div ref="{{ dotRef }}" style="position:fixed;top:0;left:0;width:10px;height:10px;background:#2b29ff;border:2px solid transparent;box-sizing:border-box;border-radius:50%;z-index:9998;pointer-events:none;will-change:transform;transition:width .32s cubic-bezier(.16,1,.3,1),height .32s cubic-bezier(.16,1,.3,1),background-color .32s ease,border-color .32s ease;"></div>
+<div ref="{{ dotRef }}" style="position:fixed;top:0;left:0;width:10px;height:10px;background:#2b29ff;border:2px solid transparent;box-sizing:border-box;border-radius:50%;z-index:9998;pointer-events:none;will-change:transform;transition:width .32s cubic-bezier(.16,1,.3,1),height .32s cubic-bezier(.16,1,.3,1),background-color .32s ease,border-color .32s ease,opacity .18s ease;"></div>
+
+<div ref="{{ pillRef }}" aria-hidden="true" style="position:fixed;top:0;left:0;z-index:9999;pointer-events:none;opacity:0;will-change:transform;transition:opacity .22s ease;font-family:'Hanken Grotesk';font-weight:600;font-size:clamp(15px,1.6vw,18px);line-height:normal;white-space:nowrap;color:#ece7df;background:#2b29ff;padding:14px 28px;border-radius:100px;">Rotate</div>
 
 <div ref="{{ previewRef }}" style="position:fixed;top:0;left:0;width:340px;height:230px;z-index:60;pointer-events:none;opacity:0;will-change:transform,opacity;transition:opacity .4s cubic-bezier(.16,1,.3,1);">
   <div ref="{{ previewClipRef }}" style="position:absolute;inset:0;border-radius:10px;overflow:hidden;box-shadow:0 34px 90px rgba(23,21,15,0.4);clip-path:inset(100% 0% 0% 0%);transition:clip-path .72s cubic-bezier(.76,0,.24,1);">
@@ -198,6 +202,7 @@
 class Component extends DCLogic {
   ringRef = React.createRef();
   dotRef = React.createRef();
+  pillRef = React.createRef();
   loaderRef = React.createRef();
   barRef = React.createRef();
   nameRef = React.createRef();
@@ -216,6 +221,7 @@ class Component extends DCLogic {
   pv = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
   cScale = 1; cScaleTarget = 1; t = 0; pvActive = false;
   spinY = 0; mxL = 0; myL = 0; mAmp = 0; scrollP = 0; blobReveal = 0; blobTarget = 0; blobBase = 1;
+  blobHover = false; blobDown = false; dragK = 0; blobR = 0; blobSX = 0; blobSY = 0; lastTarget = null; mouseIn = true;
 
   componentDidMount() {
     this.useCursor = this.props.customCursor !== false && !window.matchMedia('(pointer:coarse)').matches;
@@ -245,6 +251,14 @@ class Component extends DCLogic {
     window.removeEventListener('scroll', this.onScroll);
     if (this.renderer) { try { this.renderer.dispose(); } catch (e) {} }
     document.removeEventListener('mousemove', this.onMove);
+    document.removeEventListener('mousedown', this.onDown);
+    window.removeEventListener('mouseup', this.onRelease);
+    window.removeEventListener('blur', this.onRelease);
+    window.removeEventListener('touchend', this.onRelease);
+    window.removeEventListener('touchcancel', this.onRelease);
+    document.documentElement.removeEventListener('mouseleave', this.onLeaveDoc);
+    document.removeEventListener('touchstart', this.onTouchStart);
+    document.body.classList.remove('blob-drag');
     document.removeEventListener('mouseover', this.onOver);
     document.removeEventListener('mouseout', this.onOut);
     try { document.body.style.cursor = 'auto'; } catch (e) {}
@@ -255,6 +269,21 @@ class Component extends DCLogic {
       const dx = e.clientX - this.mouse.x, dy = e.clientY - this.mouse.y;
       this.mAmp = Math.min(1, this.mAmp + Math.sqrt(dx * dx + dy * dy) * 0.011);
       this.mouse.x = e.clientX; this.mouse.y = e.clientY;
+      this.lastTarget = e.target; this.mouseIn = true;
+    };
+    // Press on the blob (left button) starts the "drag" state: angular look, no text selection
+    this.overBlob = (x, y) => this.blobR > 0 && Math.hypot(x - this.blobSX, y - this.blobSY) < this.blobR;
+    this.onDown = (e) => {
+      if (e.button !== 0 || !this.useCursor || !this.blobHover) return;
+      this.blobDown = true;
+      document.body.classList.add('blob-drag');
+      e.preventDefault();
+    };
+    this.onRelease = () => { this.blobDown = false; document.body.classList.remove('blob-drag'); };
+    this.onLeaveDoc = () => { this.mouseIn = false; };
+    this.onTouchStart = (e) => {
+      const tc = e.touches[0];
+      if (tc && this.overBlob(tc.clientX, tc.clientY)) this.blobDown = true;
     };
     this.onOver = (e) => {
       if (e.target.closest && e.target.closest('[data-cursor]')) {
@@ -269,6 +298,13 @@ class Component extends DCLogic {
       }
     };
     this.onScroll = () => { this.scrollP = Math.min(1, window.scrollY / (window.innerHeight || 1)); };
+    document.addEventListener('mousedown', this.onDown);
+    window.addEventListener('mouseup', this.onRelease);
+    window.addEventListener('blur', this.onRelease);
+    window.addEventListener('touchend', this.onRelease);
+    window.addEventListener('touchcancel', this.onRelease);
+    document.documentElement.addEventListener('mouseleave', this.onLeaveDoc);
+    document.addEventListener('touchstart', this.onTouchStart, { passive: true });
     document.addEventListener('mousemove', this.onMove);
     document.addEventListener('mouseover', this.onOver);
     document.addEventListener('mouseout', this.onOut);
@@ -389,10 +425,25 @@ class Component extends DCLogic {
 
   loop() {
     this.t += 0.006 * this.spd;
+    if (this.renderer && this.blob && this.threeRef.current) {
+      const rc = this.threeRef.current.getBoundingClientRect();
+      const halfH = Math.tan((45 * Math.PI / 180) / 2) * this.camera.position.z;
+      const halfW = halfH * this.camera.aspect;
+      this.blobSX = rc.left + rc.width * (0.5 + (this.blobX || 0) / (2 * halfW));
+      this.blobSY = rc.top + rc.height * (0.5 - (this.blobY || 0) / (2 * halfH));
+      this.blobR = this.blobReveal > 0.6 && window.scrollY < window.innerHeight ? 1.25 * this.blob.scale.x * 1.08 * rc.height / (2 * halfH) : 0;
+    }
+    const lt = this.lastTarget;
+    const onLink = !!(lt && lt.closest && lt.closest('a,button,[data-cursor]'));
+    this.blobHover = !!this.useCursor && this.mouseIn && !onLink && this.overBlob(this.mouse.x, this.mouse.y);
+    const showPill = !!this.useCursor && this.mouseIn && (this.blobHover || this.blobDown);
     if (this.useCursor) {
       this.cur.x += (this.mouse.x - this.cur.x) * 0.16;
       this.cur.y += (this.mouse.y - this.cur.y) * 0.16;
       if (this.dotRef.current) this.dotRef.current.style.transform = `translate(${Math.round(this.mouse.x)}px,${Math.round(this.mouse.y)}px) translate(-50%,-50%)`;
+      if (this.dotRef.current) this.dotRef.current.style.opacity = showPill ? '0' : '1';
+      const pl = this.pillRef.current;
+      if (pl) { pl.style.transform = `translate(${Math.round(this.mouse.x)}px,${Math.round(this.mouse.y)}px) translate(-50%,-50%)`; pl.style.opacity = showPill ? '1' : '0'; }
     }
     this.pv.x += (this.mouse.x - this.pv.x) * 0.13;
     this.pv.y += (this.mouse.y - this.pv.y) * 0.13;
@@ -410,7 +461,8 @@ class Component extends DCLogic {
     if (this.renderer && this.blob) {
       this.uniforms.uTime.value = this.t * 1.7;
       this.blobReveal += (this.blobTarget - this.blobReveal) * 0.045;
-      this.uniforms.uAmp.value = ((this.isMobile ? 0.15 : 0.3) + this.mAmp * (this.isMobile ? 0.22 : 0.5)) * this.blobReveal;
+      this.dragK += ((this.blobDown ? 1 : 0) - this.dragK) * (this.blobDown ? 0.12 : 0.07);
+      this.uniforms.uAmp.value = ((this.isMobile ? 0.15 : 0.3) + this.dragK * (0.7 + 0.3 * this.mAmp) * (this.isMobile ? 0.22 : 0.5)) * this.blobReveal;
       this.spinY += 0.0026;
       const ty = (this.mouse.x / window.innerWidth - 0.5);
       const tx = (this.mouse.y / window.innerHeight - 0.5);
@@ -565,6 +617,7 @@ class Component extends DCLogic {
       menuCloseRef: this.menuCloseRef,
       ringRef: this.ringRef,
       dotRef: this.dotRef,
+      pillRef: this.pillRef,
       loaderRef: this.loaderRef,
       barRef: this.barRef,
       nameRef: this.nameRef,
