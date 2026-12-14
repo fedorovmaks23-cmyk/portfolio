@@ -648,7 +648,7 @@
       const tx = (mouse.y / window.innerHeight - 0.5);
       mxL += (ty - mxL) * 0.05;
       myL += (tx - myL) * 0.05;
-      blob.rotation.set(myL * 2.4, spinY + mxL * 3.2, 0);
+      blob.rotation.set(myL * 4.8, spinY + mxL * 6.4, 0);
       const sc = blobBase * (0.12 + 0.88 * blobReveal);
       blob.scale.setScalar(Math.max(0.0001, sc));
       blob.position.set(blobX, blobY, 0);
