@@ -45,6 +45,23 @@
      --media-bottom  extra space under the last image of a section (added to the next section's top padding) */
   :root{--media-top:clamp(80px,11vh,136px);--media-top-hero:clamp(56px,7.5vh,80px);--media-caption:24px;--media-bottom:clamp(88px,14vh,168px);--sec-top:clamp(40px,6vh,80px);}
   @media (max-width:700px){:root{--media-top:36px;--media-top-hero:28px;--media-caption:12px;--media-bottom:40px;--sec-top:24px;}}
+
+  .sph{background:#f6f6f4;}
+  .sph-stage{position:absolute;inset:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
+  .sph-stage.is-drag{cursor:grabbing;}
+  .sph-tag{position:absolute;left:50%;top:50%;white-space:nowrap;font-family:'Hanken Grotesk',sans-serif;font-weight:500;letter-spacing:-.01em;color:#17150f;will-change:transform,opacity;pointer-events:none;}
+  .glb{background:#0e0f10;color:#f3f6f4;display:grid;grid-template-columns:minmax(240px,5fr) 7fr;align-items:center;gap:clamp(20px,4vw,56px);padding:clamp(24px,4vw,56px);}
+  .glb-cap{margin:0 0 18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.02em;color:rgba(243,246,244,.5);}
+  .glb-list{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.1);}
+  .glb-row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:15px 4px 14px;border-bottom:1px solid rgba(255,255,255,.1);font-family:'Hanken Grotesk',sans-serif;font-size:15px;color:rgba(243,246,244,.85);transition:border-color .2s,background-color .3s,color .2s;}
+  .glb-row:hover,.glb-row.on{border-bottom-color:rgba(255,255,255,.4);background:linear-gradient(90deg,rgba(255,255,255,.08),transparent 60%);color:#f3f6f4;}
+  .glb-row:focus-visible{outline:2px solid #00ff9c;outline-offset:2px;}
+  .glb-n{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:rgba(243,246,244,.5);}
+  .glb-right{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0;}
+  .glb-read{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:rgba(243,246,244,.6);white-space:pre;min-height:1.4em;}
+  .glb-canvas{display:block;max-width:100%;cursor:grab;touch-action:pan-y;}
+  .glb-canvas.is-drag{cursor:grabbing;}
+  @media (max-width:860px){.glb{grid-template-columns:1fr;}}
 </style>
 </helmet>
 
@@ -107,27 +124,21 @@
 <section style="position:relative;z-index:10;padding:var(--sec-top) clamp(20px,4vw,56px) var(--media-bottom);">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;">
     <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">A statement first, then a sphere of words that keeps turning</h2>
-    <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">Below the hero, five lines state what ECORN is: a commerce partner for founders, operators and teams across four continents. To the right of the text a sphere of service and topic words (Shopify, CRO, D2C, Subscriptions, Apps and others) turns on its own, with the larger labels at the front.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:14px;">The sphere gives the page something alive next to a block of text, and it lists the services without a menu.</p></div>
+    <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">Below the hero, five lines state what ECORN is: a commerce partner for founders, operators and teams across four continents. To the right of the text a sphere of service and topic words (Shopify, CRO, D2C, Subscriptions, Apps and others) turns on its own, with the larger labels at the front.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:14px;">The sphere gives the page something alive next to a block of text, and it lists the services without a menu. Drag it to turn it yourself.</p></div>
   </div>
   <figure style="margin:var(--media-top) 0 0;">
-    <div style="position:relative;box-sizing:border-box;border-radius:7px;overflow:hidden;border:1px solid rgba(23,21,15,.12);background-color:#efefef;aspect-ratio:1920/1200;">
-      <video data-clip muted loop playsinline preload="none" poster="assets/ecorn-cloud-poster.webp" data-src="clips/ecorn-cloud.mp4" width="1920" height="1200" aria-label="The word sphere turning next to the opening statement" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
+    <div data-ecorn-sphere class="sph" style="position:relative;box-sizing:border-box;border-radius:7px;overflow:hidden;border:1px solid rgba(23,21,15,.12);background-color:#efefef;background-color:#f6f6f4;height:clamp(420px,62vh,640px);">
+      <div data-sphere-stage class="sph-stage" role="img" aria-label="A sphere of service and topic words that turns on its own and can be dragged"></div>
     </div>
-    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Live site: the word sphere turns on its own beside the opening statement.</figcaption>
+    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Rebuilt for this case with the live site's word list and the same idea: a sphere that turns on its own and follows a drag.</figcaption>
   </figure>
 </section>
 
 <section style="position:relative;z-index:10;padding:var(--sec-top) clamp(20px,4vw,56px) var(--media-bottom);">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;">
     <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">Numbers roll into place as the strip enters the screen</h2>
-    <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">Each figure is a column of digits that rolls to its value when the section scrolls into view. The first tile is dark and holds the one claim that is a word, AI-native, so the four numbers read as one group and the word as a separate point.</p></div>
+    <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">Each figure on the live site is a column of digits that rolls to its value when the section scrolls into view. The first tile is dark and holds the one claim that is a word, AI-native, so the four numbers read as one group and the word as a separate point.</p></div>
   </div>
-  <figure style="margin:var(--media-top) 0 0;">
-    <div style="position:relative;box-sizing:border-box;border-radius:7px;overflow:hidden;border:1px solid rgba(23,21,15,.12);background-color:#efefef;aspect-ratio:1920/1200;">
-      <video data-clip muted loop playsinline preload="none" poster="assets/ecorn-counters-poster.webp" data-src="clips/ecorn-counters.mp4" width="1920" height="1200" aria-label="Digits rolling into place in the numbers strip" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
-    </div>
-    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Live site: scrolling into the strip, each digit rolls to its value.</figcaption>
-  </figure>
   <figure style="margin:var(--media-top) 0 0;">
     <div style="position:relative;box-sizing:border-box;border-radius:7px;overflow:hidden;border:1px solid rgba(23,21,15,.12);background-color:#efefef;aspect-ratio:1440/660;">
       <img loading="lazy" decoding="async" width="1440" height="660" src="assets/ecorn-stats-1440.webp" srcset="assets/ecorn-stats-1440.webp 1440w, assets/ecorn-stats-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="The numbers strip in the Figma design" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
@@ -152,13 +163,14 @@
 <section style="position:relative;z-index:10;padding:var(--sec-top) clamp(20px,4vw,56px) var(--media-bottom);">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px);align-items:start;">
     <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;">A globe you can drag, with a list of regions that lights up the map</h2>
-    <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">Under the heading Global team, a dark globe turns by itself and can be dragged. The readout above it (latitude, longitude, rotation) updates as it moves. Pointing at a region in the list on the left highlights that region on the globe, and each row shows its count.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:14px;">Two dot colours separate where the team lives from where projects were shipped.</p></div>
+    <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">Under the heading Global team, a dark globe turns by itself and can be dragged. The readout above it (latitude, longitude, rotation) updates as it moves. Pointing at a region in the list turns the globe to that region, and each row shows its count.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:14px;">Two dot colours separate where the team lives from where projects were shipped.</p></div>
   </div>
   <figure style="margin:var(--media-top) 0 0;">
-    <div style="position:relative;box-sizing:border-box;border-radius:7px;overflow:hidden;border:1px solid rgba(23,21,15,.12);background-color:#efefef;aspect-ratio:1920/1200;">
-      <video data-clip muted loop playsinline preload="none" poster="assets/ecorn-globe-poster.webp" data-src="clips/ecorn-globe.mp4" width="1920" height="1200" aria-label="Dragging the globe and hovering the region list" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
+    <div data-ecorn-globe data-geo="assets/ecorn-countries-110m.json" class="glb" style="position:relative;box-sizing:border-box;border-radius:7px;overflow:hidden;border:1px solid rgba(23,21,15,.12);background-color:#efefef;background-color:#0e0f10;">
+      <div><p class="glb-cap">Regions / hover to focus</p><div data-globe-list class="glb-list"></div></div>
+      <div class="glb-right"><div data-globe-readout class="glb-read"></div><canvas class="glb-canvas" role="img" aria-label="Globe with the ECORN team and project locations; drag to turn it"></canvas></div>
     </div>
-    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Live site: the globe turns on its own, follows a drag, and highlights a region when its row is hovered.</figcaption>
+    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Rebuilt for this case with the live site's map data and region list: green dots are team locations, white dots are shipped projects.</figcaption>
   </figure>
 </section>
 
@@ -181,16 +193,16 @@
     <div style="max-width:62ch;"><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;">In Multi-Hat Expertise five tabs (Agency, Operator, Builder, Media, Ecosystem) replace the paragraph and its link while the photograph stays put, so the section keeps one height.</p><p style="margin:0;font-family:'Hanken Grotesk';font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(23,21,15,.7);max-width:62ch;margin-top:14px;">The AI-native block is a mock-up of a working log: agent rows with status labels, a code review diff and a connection card for Claude and Shopify. Together they show the process as a working interface.</p></div>
   </div>
   <figure style="margin:var(--media-top) 0 0;">
-    <div style="position:relative;box-sizing:border-box;border-radius:7px;overflow:hidden;border:1px solid rgba(23,21,15,.12);background-color:#efefef;aspect-ratio:1920/1200;">
-      <video data-clip muted loop playsinline preload="none" poster="assets/ecorn-expertise-poster.webp" data-src="clips/ecorn-expertise.mp4" width="1920" height="1200" aria-label="Switching the five expertise tabs" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
+    <div style="position:relative;box-sizing:border-box;border-radius:7px;overflow:hidden;border:1px solid rgba(23,21,15,.12);background-color:#efefef;aspect-ratio:1440/816;">
+      <img loading="lazy" decoding="async" width="1440" height="816" src="assets/ecorn-expertise-static-1440.webp" srcset="assets/ecorn-expertise-static-1440.webp 1440w, assets/ecorn-expertise-static-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="The Multi-Hat Expertise section in the Figma design" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
-    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Live site: switching the five tabs changes the text while the photograph stays.</figcaption>
+    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Multi-Hat Expertise in the design: five tabs above the copy, a photograph on the right.</figcaption>
   </figure>
   <figure style="margin:var(--media-top) 0 0;">
-    <div style="position:relative;box-sizing:border-box;border-radius:7px;overflow:hidden;border:1px solid rgba(23,21,15,.12);background-color:#efefef;aspect-ratio:1920/1200;">
-      <video data-clip muted loop playsinline preload="none" poster="assets/ecorn-ainative-poster.webp" data-src="clips/ecorn-ainative.mp4" width="1920" height="1200" aria-label="The AI-native section with the studio log and code review card" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
+    <div style="position:relative;box-sizing:border-box;border-radius:7px;overflow:hidden;border:1px solid rgba(23,21,15,.12);background-color:#efefef;aspect-ratio:1440/730;">
+      <img loading="lazy" decoding="async" width="1440" height="730" src="assets/ecorn-ainative-static-1440.webp" srcset="assets/ecorn-ainative-static-1440.webp 1440w, assets/ecorn-ainative-static-2880.webp 2880w" sizes="(min-width:1500px) 1328px, calc(100vw - 40px)" alt="The AI-native section in the Figma design" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     </div>
-    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">Live site: the studio log and code review card enter as the section scrolls into view.</figcaption>
+    <figcaption style="margin:var(--media-caption) 2px 0;font-family:'Hanken Grotesk';font-size:14px;line-height:1.5;color:rgba(23,21,15,.55);max-width:80ch;text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance;">AI-native Operations in the design: the studio log, the code review card and the connection card.</figcaption>
   </figure>
 </section>
 
@@ -304,6 +316,7 @@ class Component extends DCLogic {
     this.setupReveal();
     this.setupMenu();
     this.setupClips();
+    this.loadLive();
     this.loop = this.loop.bind(this);
     this.raf = requestAnimationFrame(this.loop);
   }
@@ -315,6 +328,11 @@ class Component extends DCLogic {
     document.removeEventListener('mouseout', this.onOut);
     if (this.checkReveal) { window.removeEventListener('scroll', this.checkReveal); window.removeEventListener('resize', this.checkReveal); }
     try { document.body.style.cursor = 'auto'; } catch (e) {}
+  }
+
+  loadLive() {
+    if (document.querySelector('script[data-ecorn-live]')) return;
+    const s = document.createElement('script'); s.src = 'assets/ecorn-live.js'; s.defer = true; s.setAttribute('data-ecorn-live', ''); document.body.appendChild(s);
   }
 
   setupClips() {
