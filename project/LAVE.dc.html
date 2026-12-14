@@ -34,6 +34,8 @@
   [data-menuclose]::after{transform:rotate(-45deg);}
   @media (max-width:860px){ [data-navlinks]{display:none !important;} [data-burger]{display:flex !important;} }
   @media (min-width:861px){ [data-mobilemenu]{display:none !important;} }
+  @media (prefers-reduced-motion:no-preference){ [data-cta]{transition:transform .25s cubic-bezier(.16,1,.3,1);} }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference){ [data-cta]:hover{transform:scale(1.05);} }
   [data-talk]::before{content:'';position:absolute;inset:0;background:#2b29ff;border-radius:100px;transform:translateY(101%);z-index:-1;transition:transform .5s cubic-bezier(.76,0,.24,1);}
   [data-talk]:hover{color:#ece7df !important;border-color:#2b29ff !important;}
   [data-talk]:hover::before{transform:translateY(0);}
@@ -70,7 +72,7 @@
 
 
 <header style="position:relative;z-index:10;padding:clamp(96px,13vh,140px) clamp(20px,4vw,56px) 0;">
-  <a href="Projects.dc.html" data-cursor="" data-reveal="" style="display:inline-flex;align-items:center;gap:8px;transform:translateY(20px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);font-family:'Hanken Grotesk';font-weight:500;font-size:13px;letter-spacing:.04em;color:rgba(23,21,15,.55);text-decoration:none;"><span style="font-size:1.1em;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none;"><path d="M20 12H4M10 5.5L3.5 12l6.5 6.5"/></svg></span> Back to projects</a>
+  <a href="Projects.dc.html" data-cursor="" data-reveal="" style="display:inline-flex;align-items:center;gap:8px;transform:translateY(20px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);font-family:'Hanken Grotesk';font-weight:500;font-size:13px;letter-spacing:.04em;color:rgba(23,21,15,.55);text-decoration:none;"><span style="font-size:1.1em;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none;"><path d="M20 12H4M10 5.5L3.5 12l6.5 6.5"/></svg></span> Back</a>
   <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,5vw,80px);align-items:end;margin-top:clamp(18px,3vh,28px);transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1) .05s,transform 1s cubic-bezier(.16,1,.3,1) .05s;">
     <div>
       <span style="font-family:'Hanken Grotesk';font-weight:600;font-size:16px;color:#2b29ff;">Website for a Shopify studio</span>
@@ -82,7 +84,7 @@
         <div style="padding-top:14px;border-top:1px solid rgba(23,21,15,.16);"><div style="font-family:'Hanken Grotesk';font-size:14px;color:rgba(23,21,15,.5);margin-bottom:8px;margin-bottom:6px;">Role</div><div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;">UX/UI Designer</div></div>
         <div style="padding-top:14px;border-top:1px solid rgba(23,21,15,.16);"><div style="font-family:'Hanken Grotesk';font-size:14px;color:rgba(23,21,15,.5);margin-bottom:8px;margin-bottom:6px;">Timeline</div><div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;">July – September 2026</div></div>
         <div style="padding-top:14px;border-top:1px solid rgba(23,21,15,.16);"><div style="font-family:'Hanken Grotesk';font-size:14px;color:rgba(23,21,15,.5);margin-bottom:8px;margin-bottom:6px;">Scope</div><div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;">9 pages, desktop and mobile</div></div>
-        <div style="padding-top:14px;border-top:1px solid rgba(23,21,15,.16);"><a href="https://lave.agency/" target="_blank" rel="noopener" data-cursor="" style="display:inline-flex;align-items:center;gap:12px;font-family:'Hanken Grotesk';font-weight:600;font-size:clamp(15px,1.6vw,18px);color:#17150f;background:transparent;border:1px solid rgba(23,21,15,.32);padding:14px 28px;border-radius:100px;text-decoration:none;">Visit lave.agency <span style="font-size:1.1em;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none;"><path d="M4 12h16M14 5.5l6.5 6.5-6.5 6.5"/></svg></span></a></div>
+        <div style="padding-top:14px;border-top:1px solid rgba(23,21,15,.16);"><a href="https://lave.agency/" target="_blank" rel="noopener" data-cursor="" data-cta="" style="display:inline-flex;align-items:center;gap:12px;font-family:'Hanken Grotesk';font-weight:600;font-size:clamp(15px,1.6vw,18px);color:#ece7df;background:#2b29ff;padding:14px 28px;border-radius:100px;text-decoration:none;">Visit lave.agency <span style="font-size:1.1em;"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none;"><path d="M4 12h16M14 5.5l6.5 6.5-6.5 6.5"/></svg></span></a></div>
       </div>
       <div style="margin-top:22px;padding-top:14px;border-top:1px solid rgba(23,21,15,.16);">
         <div style="font-family:'Hanken Grotesk';font-size:14px;color:rgba(23,21,15,.5);margin-bottom:8px;margin-bottom:6px;">The brief</div>
@@ -252,7 +254,7 @@ class Component extends DCLogic {
     this.onOver = (e) => {
       if (e.target.closest && e.target.closest('[data-cursor]')) {
         const d = this.dotRef.current;
-        if (d) { d.style.width = '40px'; d.style.height = '40px'; d.style.backgroundColor = 'transparent'; d.style.borderColor = 'rgba(43,41,255,0.85)'; }
+        if (d) { d.style.width = '40px'; d.style.height = '40px'; d.style.backgroundColor = 'transparent'; d.style.borderColor = e.target.closest('[data-cta]') ? 'rgba(236,231,223,0.95)' : 'rgba(43,41,255,0.85)'; }
       }
     };
     this.onOut = (e) => {

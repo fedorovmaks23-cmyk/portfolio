@@ -1,17 +1,30 @@
 /* Card click -> case page slides in from below (mirrors the loader exit).
-   Cross-document View Transitions: unsupported browsers just navigate normally. */
+   Back -> the case slides down and away, revealing the previous page.
+   Cross-document View Transitions: unsupported browsers just navigate normally.
+   The direction comes from the view transition type set in page-transition.js. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-group(root) { animation-duration: .65s; }
-  ::view-transition-old(root) {
-    animation: mf-slide-away .65s cubic-bezier(.65, 0, .35, 1) both;
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+
+  :root:active-view-transition-type(forward)::view-transition-old(root) {
+    animation: mf-away-up .65s cubic-bezier(.65, 0, .35, 1) both;
   }
-  ::view-transition-new(root) {
-    animation: mf-slide-up .65s cubic-bezier(.65, 0, .35, 1) both;
-    mix-blend-mode: normal;
+  :root:active-view-transition-type(forward)::view-transition-new(root) {
+    animation: mf-in-up .65s cubic-bezier(.65, 0, .35, 1) both;
   }
-  @keyframes mf-slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
-  @keyframes mf-slide-away { from { transform: translateY(0); } to { transform: translateY(-12%); } }
+  :root:active-view-transition-type(back)::view-transition-old(root) {
+    z-index: 2;
+    animation: mf-out-down .65s cubic-bezier(.65, 0, .35, 1) both;
+  }
+  :root:active-view-transition-type(back)::view-transition-new(root) {
+    z-index: 1;
+    animation: mf-back-in .65s cubic-bezier(.65, 0, .35, 1) both;
+  }
+  @keyframes mf-in-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes mf-away-up { from { transform: translateY(0); } to { transform: translateY(-12%); } }
+  @keyframes mf-out-down { from { transform: translateY(0); } to { transform: translateY(100%); } }
+  @keyframes mf-back-in { from { transform: translateY(-12%); } to { transform: translateY(0); } }
 }
 
 /* The case page renders with React after load. Paint the page colour at once so
@@ -20,4 +33,13 @@ html { background: #ece7df; }
 @media (prefers-reduced-motion: no-preference) {
   #dc-root { animation: mf-content-in .4s ease-out both; }
   @keyframes mf-content-in { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* The site header stays put: it gets its own transition group that does not
+   move or cross-fade, and it paints above the sliding page. */
+@media (prefers-reduced-motion: no-preference) {
+  nav { view-transition-name: site-header; }
+  ::view-transition-group(site-header) { animation: none; z-index: 10; }
+  ::view-transition-old(site-header) { display: none; }
+  ::view-transition-new(site-header) { animation: none; }
 }
