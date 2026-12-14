@@ -36,10 +36,8 @@ html { background: #ece7df; }
 }
 
 /* The site header stays put: it gets its own transition group that does not move
-   or cross-fade, and it paints above the sliding page. The case page renders with
-   React a moment after the transition starts, so its header is not there yet: the
-   old header image therefore stays on screen (static) until the new header exists
-   and sits exactly on top of it. */
+   or cross-fade, and it paints above the sliding page. Only the old header is drawn
+   during the slide, so there is never a second header moving in. */
 @media (prefers-reduced-motion: no-preference) {
   nav { view-transition-name: site-header; }
   ::view-transition-group(site-header) { animation: none; z-index: 10; }
