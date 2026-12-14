@@ -51,7 +51,8 @@
     [data-talk]:hover::before { transform: translateY(0); }
 
     /* Hero texts are not selectable, so dragging the blob never highlights them */
-    #hero p, #hero h1 { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    #hero, #hero * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    #hero ::selection, #hero::selection { background: transparent; color: inherit; }
     body.blob-drag, body.blob-drag * { -webkit-user-select: none !important; user-select: none !important; }
 
     @media (pointer: coarse) {
