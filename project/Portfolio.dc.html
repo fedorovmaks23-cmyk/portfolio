@@ -469,7 +469,8 @@ class Component extends DCLogic {
       const tx = (this.mouse.y / window.innerHeight - 0.5);
       this.mxL += (ty - this.mxL) * 0.05;
       this.myL += (tx - this.myL) * 0.05;
-      this.blob.rotation.set(this.myL * 4.8, this.spinY + this.mxL * 6.4, 0);
+      // original sensitivity by default, boosted only while the ball is pressed (dragK eases 0..1)
+      this.blob.rotation.set(this.myL * (0.7 + 4.1 * this.dragK), this.spinY + this.mxL * (0.9 + 5.5 * this.dragK), 0);
       const sc = this.blobBase * (0.12 + 0.88 * this.blobReveal);
       this.blob.scale.setScalar(Math.max(0.0001, sc));
       this.blob.position.set(this.blobX || 0, (this.blobY || 0), 0);
