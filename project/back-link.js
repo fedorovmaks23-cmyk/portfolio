@@ -28,11 +28,11 @@
   var css = [
     'html{--mf-hb-shift:84px;}',
     '.mf-hb{position:fixed;z-index:51;display:inline-flex;align-items:center;gap:8px;height:40px;margin:0;',
-    "font:500 13px/1 'Hanken Grotesk',sans-serif;letter-spacing:.04em;color:#17150f;text-decoration:none;",
+    "font:500 13px/1 'Hanken Grotesk',sans-serif;letter-spacing:.04em;text-decoration:none;",
     'opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-14px);',
     'transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1),visibility 0s linear .6s,color .25s ease;}',
-    '.mf-hb svg{width:18px;height:18px;flex:none;}',
-    '.mf-hb:hover{color:#2b29ff;}',
+    '.mf-hb svg{width:1.1em;height:1.1em;flex:none;}',
+    'html .mf-hb:hover{color:#2b29ff !important;}',
     'html.mf-hb-on .mf-hb{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s,0s,0s,0s;}',
     'html.mf-hb-ready nav > a:first-child{transition:transform .6s cubic-bezier(.16,1,.3,1);}',
     'html.mf-hb-on nav > a:first-child{transform:translateX(var(--mf-hb-shift));}',
@@ -89,6 +89,13 @@
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('mf-hb-ready'); }); });
     }
     btn.href = orig.getAttribute('href');
+    // look exactly like the page's own Back link: same colour, font and size
+    var cs = getComputedStyle(orig);
+    btn.style.color = cs.color;
+    btn.style.fontFamily = cs.fontFamily;
+    btn.style.fontSize = cs.fontSize;
+    btn.style.fontWeight = cs.fontWeight;
+    btn.style.letterSpacing = cs.letterSpacing;
     if (orig !== watched && 'IntersectionObserver' in window) {
       if (io) io.disconnect();
       watched = orig;
