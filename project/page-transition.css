@@ -34,3 +34,12 @@ html { background: #ece7df; }
   #dc-root { animation: mf-content-in .4s ease-out both; }
   @keyframes mf-content-in { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* The site header stays put: it gets its own transition group that does not
+   move or cross-fade, and it paints above the sliding page. */
+@media (prefers-reduced-motion: no-preference) {
+  nav { view-transition-name: site-header; }
+  ::view-transition-group(site-header) { animation: none; z-index: 10; }
+  ::view-transition-old(site-header) { display: none; }
+  ::view-transition-new(site-header) { animation: none; }
+}
