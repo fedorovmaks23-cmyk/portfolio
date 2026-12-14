@@ -35,11 +35,18 @@ html { background: #ece7df; }
   @keyframes mf-content-in { from { opacity: 0; } to { opacity: 1; } }
 }
 
-/* The site header stays put: it gets its own transition group that does not
-   move or cross-fade, and it paints above the sliding page. */
+/* The site header stays put: it gets its own transition group that does not move
+   or cross-fade, and it paints above the sliding page. The case page renders with
+   React a moment after the transition starts, so its header is not there yet: the
+   old header image therefore stays on screen (static) until the new header exists
+   and sits exactly on top of it. */
 @media (prefers-reduced-motion: no-preference) {
   nav { view-transition-name: site-header; }
   ::view-transition-group(site-header) { animation: none; z-index: 10; }
-  ::view-transition-old(site-header) { display: none; }
+  ::view-transition-old(site-header) { animation: none; }
   ::view-transition-new(site-header) { animation: none; }
+  /* the header copy of Back is part of the page that slides away: drop it (and the
+     logo shift) before the old page is captured */
+  html.mf-leaving .mf-hb { display: none !important; }
+  html.mf-leaving nav > a:first-child { transition: none !important; transform: none !important; }
 }

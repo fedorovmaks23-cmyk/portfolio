@@ -111,6 +111,10 @@
     }
   }
 
+  // leaving the page: reset header state before the old page is captured
+  addEventListener('pageswap', function () { root.classList.add('mf-leaving'); });
+  addEventListener('pageshow', function () { root.classList.remove('mf-leaving'); });
+
   function queue() { if (!queued) { queued = true; requestAnimationFrame(sync); } }
   function boot() {
     sync();
