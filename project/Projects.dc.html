@@ -17,19 +17,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
   html,body{margin:0;padding:0;}
-  body{background:#ece7df;color:#17150f;overflow-x:hidden;cursor:none;font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased;}
-  a{cursor:none;}
+  body{background:#ece7df;color:#17150f;overflow-x:hidden;font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased;}
   ::selection{background:#2b29ff;color:#ece7df;}
   /* first row (NEEA, LAVE, Rendez Vous): column widths follow each cover's aspect ratio so all three covers have the same height.
      Only at 1460-1935px (where the grid shows 3 columns); elsewhere the wrapper is transparent and the grid flows as before. */
   .pj-top{display:contents;}
   @media (min-width:1460px) and (max-width:1935px){ .pj-top{display:grid;grid-column:1/-1;grid-template-columns:1.9093fr 1.7778fr 2.0747fr;gap:clamp(24px,3vw,48px);align-items:start;} }
   @media (pointer:coarse){body{cursor:auto;}}
-  [data-burger]{display:none;width:46px;height:40px;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:none;border:none;padding:0;cursor:none;}
+  [data-burger]{display:none;width:46px;height:40px;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:none;border:none;padding:0;}
   [data-burger] span{display:block;width:26px;height:2px;background:#17150f;border-radius:2px;}
   [data-mobilemenu]{position:fixed;inset:0;z-index:60;background:#ece7df;transform:translateY(-100%);transition:transform .6s cubic-bezier(.76,0,.24,1);display:flex;flex-direction:column;}
   [data-mobilemenu].open{transform:translateY(0);}
-  [data-menuclose]{width:46px;height:46px;position:relative;background:none;border:none;padding:0;cursor:none;}
+  [data-menuclose]{width:46px;height:46px;position:relative;background:none;border:none;padding:0;}
   [data-menuclose]::before,[data-menuclose]::after{content:'';position:absolute;left:11px;top:22px;width:24px;height:2px;background:#17150f;border-radius:2px;}
   [data-menuclose]::before{transform:rotate(45deg);}
   [data-menuclose]::after{transform:rotate(-45deg);}
