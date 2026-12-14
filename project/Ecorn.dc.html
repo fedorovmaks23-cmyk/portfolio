@@ -324,11 +324,16 @@ class Component extends DCLogic {
     clips.forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (reduce) v.controls = true; });
     if (reduce || !('IntersectionObserver' in window)) return;
     // Only the most visible clip plays, and nothing decodes while the page is scrolling.
-    const ratio = new Map();
-    let scrolling = false, tick = 0, timer = 0;
+    // Only the most visible clip plays, and nothing decodes while the page is scrolling.
+    let scrolling = false, timer = 0;
+    const visible = (v) => {
+      const r = v.getBoundingClientRect(), vh = window.innerHeight || 800;
+      const h = r.height || 1;
+      return Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) / h;
+    };
     const update = () => {
       let best = null, bestR = 0.4;
-      clips.forEach((v) => { const r = ratio.get(v) || 0; if (r > bestR) { best = v; bestR = r; } });
+      clips.forEach((v) => { const r = visible(v); if (r > bestR) { best = v; bestR = r; } });
       clips.forEach((v) => {
         if (v === best && !scrolling) {
           if (!v.getAttribute('src')) v.setAttribute('src', v.getAttribute('data-src'));
@@ -336,17 +341,14 @@ class Component extends DCLogic {
         } else if (!v.paused) { v.pause(); }
       });
     };
-    this.clipIO = new IntersectionObserver((es) => {
-      es.forEach((e) => ratio.set(e.target, e.intersectionRatio));
-      update();
-    }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1], rootMargin: '0px' });
-    clips.forEach((v) => this.clipIO.observe(v));
     this.onClipScroll = () => {
-      scrolling = true; update();
+      if (!scrolling) { scrolling = true; update(); }
       clearTimeout(timer);
       timer = setTimeout(() => { scrolling = false; update(); }, 160);
     };
     window.addEventListener('scroll', this.onClipScroll, { passive: true });
+    window.addEventListener('resize', this.onClipScroll);
+    setTimeout(update, 300);
   }
 
   setupMenu() {
