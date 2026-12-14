@@ -324,10 +324,10 @@ class Component extends DCLogic {
         const r = card.getBoundingClientRect();
         const mx = (e.clientX - r.left) / r.width - 0.5;
         const my = (e.clientY - r.top) / r.height - 0.5;
-        if (img) img.style.transform = 'scale(1.03)';
+        if (img) img.style.transform = 'scale(1.03)'; card.style.position = 'relative'; card.style.zIndex = '2';
       });
       card.addEventListener('mouseleave', () => {
-        if (img) img.style.transform = 'scale(1)';
+        if (img) img.style.transform = 'scale(1)'; card.style.zIndex = '';
       });
     });
   }
